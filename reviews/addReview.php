@@ -3,6 +3,12 @@ session_start();
 require '../database/db.php'; //temporary database
 header('Content-Type: application/json');
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    echo json_encode(['error' => 'POST requests only']);
+    exit;
+}
+
 if (!isset($_SESSION['user_id'])) {
     http_response_code(401);
     echo json_encode(['error' => 'Please log in first']);
@@ -10,9 +16,9 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $user_id = $_SESSION['user_id'];
-$product_id = (int)($_REQUEST['product_id'] ?? 0);
-$rating = (int)($_REQUEST['rating'] ?? 0);
-$review_text = trim($_REQUEST['review_text'] ?? '');
+$product_id = (int)($_POST['product_id'] ?? 0);
+$rating = (int)($_POST['rating'] ?? 0);
+$review_text = trim($_POST['review_text'] ?? '');
 
 if ($product_id <= 0) {
     http_response_code(400);
@@ -26,12 +32,21 @@ if ($rating < 1 || $rating > 5) {
     exit;
 }
 
-if (strlen($review_text) > 1000) {
+if (mb_strlen($review_text) > 1000) {
     http_response_code(400);
     echo json_encode(['error' => 'The review is too long']);
     exit;
 }
 
+$check = $pdo->prepare("SELECT product_id FROM products WHERE product_id = ?");
+$check->execute([$product_id]);
+if (!$check->fetch()) {
+    http_response_code(404);
+    echo json_encode(['error' => 'Product not found']);
+    exit;
+}
+
+// if the user already reviewed this product, the old review is updated
 $query = $pdo->prepare(
     "INSERT INTO reviews (user_id, product_id, rating, review_text)
      VALUES (?, ?, ?, ?)

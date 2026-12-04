@@ -1,32 +1,83 @@
-//plain html for now while waiting for front-end
 <!DOCTYPE html>
+<!-- plain html for now while waiting for front-end -->
 <html>
 <head>
-    <title>Wishlist</title>
+    <meta charset="UTF-8">
 </head>
 <body>
-    <h2>Add to Wishlist</h2>
-    <form action="wishlist/addWishlist.php" method="POST">
-        Product ID: <input type="number" name="product_id" value="1">
-        <button type="submit">Add</button>
-    </form>
+    <h2>Reviews and Wishlist Test</h2>
 
-    <h2>Remove from Wishlist</h2>
-    <form action="wishlist/removeWishlist.php" method="POST">
-        Product ID: <input type="number" name="product_id" value="1">
-        <button type="submit">Remove</button>
-    </form>
+    <p>
+        Login:
+        <a href="test/login.php?id=2" target="_blank">customer</a> 
+        <a href="test/login.php?id=1" target="_blank">admin</a>
+    </p>
 
-    <h2>Write a Review</h2>
-    <form action="reviews/addReview.php" method="POST">
-        Product ID: <input type="number" name="product_id" value="1"><br>
-        Rating (1-5): <input type="number" name="rating" value="5"><br>
-        Review: <textarea name="review_text"></textarea><br>
-        <button type="submit">Submit Review</button>
-    </form>
+    <h3>Reviews</h3>
+    Product ID: <input type="number" id="product_id" value="1"><br>
+    Rating (1-5): <input type="number" id="rating" value="5"><br>
+    Review: <input type="text" id="review_text"><br>
+    Review ID (for delete): <input type="number" id="review_id" value="1"><br>
+    <button onclick="addReview()">Add / Edit Review</button>
+    <button onclick="viewReviews()">View Reviews</button>
+    <button onclick="deleteReview()">Delete Review</button>
 
-    <h2>View</h2>
-    <a href="wishlist/viewWishlist.php">View my wishlist</a><br>
-    <a href="reviews/viewReview.php">View reviews for product</a>
+    <h3>Wishlist</h3>
+    <button onclick="addWishlist()">Add to Wishlist</button>
+    <button onclick="removeWishlist()">Remove from Wishlist</button>
+    <button onclick="viewWishlist()">View Wishlist</button>
+
+    <h3>Response</h3>
+    <pre id="output"></pre>
+
+<script>
+function show(data) {
+    document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+}
+
+function value(id) {
+    return document.getElementById(id).value;
+}
+
+function send(url, data) {
+    fetch(url, { method: 'POST', body: new URLSearchParams(data) })
+        .then(res => res.json())
+        .then(show);
+}
+
+function get(url) {
+    fetch(url)
+        .then(res => res.json())
+        .then(show);
+}
+
+function addReview() {
+    send('reviews/addReview.php', {
+        product_id: value('product_id'),
+        rating: value('rating'),
+        review_text: value('review_text')
+    });
+}
+
+function viewReviews() {
+    get('reviews/viewReview.php?product_id=' + value('product_id'));
+}
+
+function deleteReview() {
+    send('reviews/deleteReview.php', { review_id: value('review_id') });
+}
+
+function addWishlist() {
+    send('wishlist/addWishlist.php', { product_id: value('product_id') });
+}
+
+function removeWishlist() {
+    send('wishlist/removeWishlist.php', { product_id: value('product_id') });
+}
+
+function viewWishlist() {
+    get('wishlist/viewWishlist.php');
+}
+</script>
 </body>
 </html>
