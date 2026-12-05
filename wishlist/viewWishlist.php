@@ -10,10 +10,14 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $query = $pdo->prepare(
-    "SELECT p.product_id, p.name, p.price, p.image, p.stock
+    "SELECT p.product_id, p.name, p.price, p.image, p.stock,
+            AVG(r.rating) AS average_rating,
+            COUNT(r.review_id) AS total_reviews
      FROM wishlist w
      JOIN products p ON w.product_id = p.product_id
+     LEFT JOIN reviews r ON r.product_id = p.product_id AND r.status = 'approved'
      WHERE w.user_id = ?
+     GROUP BY p.product_id, p.name, p.price, p.image, p.stock, w.added_at
      ORDER BY w.added_at DESC"
 );
 $query->execute([$_SESSION['user_id']]);

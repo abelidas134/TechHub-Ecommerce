@@ -18,6 +18,7 @@ if (!isset($_SESSION['user_id'])) {
 $user_id = $_SESSION['user_id'];
 $product_id = (int)($_POST['product_id'] ?? 0);
 $rating = (int)($_POST['rating'] ?? 0);
+$title = trim($_POST['title'] ?? '');
 $review_text = trim($_POST['review_text'] ?? '');
 
 if ($product_id <= 0) {
@@ -29,6 +30,12 @@ if ($product_id <= 0) {
 if ($rating < 1 || $rating > 5) {
     http_response_code(400);
     echo json_encode(['error' => 'Rating must be between 1 and 5']);
+    exit;
+}
+
+if (mb_strlen($title) > 100) {
+    http_response_code(400);
+    echo json_encode(['error' => 'The title is too long']);
     exit;
 }
 
@@ -46,12 +53,13 @@ if (!$check->fetch()) {
     exit;
 }
 
-// if the user already reviewed this product, the old review is updated
+// a new or edited review goes back to pending until an admin approves it
 $query = $pdo->prepare(
-    "INSERT INTO reviews (user_id, product_id, rating, review_text)
-     VALUES (?, ?, ?, ?)
-     ON DUPLICATE KEY UPDATE rating = VALUES(rating), review_text = VALUES(review_text)"
+    "INSERT INTO reviews (user_id, product_id, rating, title, review_text)
+     VALUES (?, ?, ?, ?, ?)
+     ON DUPLICATE KEY UPDATE rating = VALUES(rating), title = VALUES(title),
+                             review_text = VALUES(review_text), status = 'pending'"
 );
-$query->execute([$user_id, $product_id, $rating, $review_text]);
+$query->execute([$user_id, $product_id, $rating, $title, $review_text]);
 
-echo json_encode(['success' => true, 'message' => 'Review saved']);
+echo json_encode(['success' => true, 'message' => 'Review submitted. It will show once an admin approves it.']);
