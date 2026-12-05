@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Orders (Admin)</title>
+</head>
+<body>
+  <h1>Orders</h1>
+
+  <div>
+    <div><strong>7</strong> Total</div>
+    <div><strong>2</strong> Pending</div>
+    <div><strong>1</strong> Processing</div>
+    <div><strong>1</strong> Shipped</div>
+    <div><strong>2</strong> Delivered</div>
+    <div><strong>1</strong> Cancelled</div>
+  </div>
+
+  <div>
+    <button>All</button>
+    <button>Pending</button>
+    <button>Processing</button>
+    <button>Shipped</button>
+    <button>Delivered</button>
+    <button>Cancelled</button>
+  </div>
+
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>Item No.</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th><th>Action</th>
+    </tr>
+    <tr>
+      <td>GM-00004</td><td>Ren Amamiya</td><td>Dec 4</td><td>₱3,898</td><td>Processing</td>
+      <td><button onclick="document.getElementById('manageModal').showModal()">Manage</button></td>
+    </tr>
+    <tr>
+      <td>GM-00002</td><td>Mika Santos</td><td>Dec 4</td><td>₱1,299</td><td>Pending</td>
+      <td><button onclick="document.getElementById('manageModal').showModal()">Manage</button></td>
+    </tr>
+    <tr>
+      <td>GM-00001</td><td>Ana Villanueva</td><td>Dec 1</td><td>₱4,250</td><td>Shipped</td>
+      <td><button onclick="document.getElementById('manageModal').showModal()">Manage</button></td>
+    </tr>
+  </table>
+
+  <dialog id="manageModal">
+    <form method="dialog">
+      <h2>Manage Order</h2>
+      <p>
+        <label>Status:
+          <select>
+            <option>Pending</option>
+            <option>Processing</option>
+            <option>Shipped</option>
+            <option>Delivered</option>
+            <option>Cancelled</option>
+          </select>
+        </label>
+      </p>
+      <p>
+        <label>Courier:
+          <select>
+            <option>J&amp;T Express</option>
+            <option>LBC</option>
+            <option>Flash Express</option>
+            <option>SPX</option>
+          </select>
+        </label>
+      </p>
+      <p>
+        <label>Tracking number:
+          <input type="text">
+        </label>
+      </p>
+      <button value="close">Close</button>
+      <button value="save">Save</button>
+    </form>
+  </dialog>
+</body>
+</html>

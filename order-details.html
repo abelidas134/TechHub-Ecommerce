@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Order Details</title>
+</head>
+<body>
+  <h1>Item No. GM-00004</h1>
+  <p>Dec 4, 2026 | Processing</p>
+  <button onclick="document.getElementById('cancelModal').showModal()">Cancel order</button>
+
+  <h2>Tracking</h2>
+  <ol>
+    <li>Order placed</li>
+    <li>Payment confirmed</li>
+    <li>Packing</li>
+    <li>Shipped</li>
+    <li>Delivered</li>
+  </ol>
+
+  <h2>Ordered Products</h2>
+  <table border="1" cellpadding="6">
+    <tr><th>Product</th><th>Qty</th><th>Price</th></tr>
+    <tr><td>Wireless Earbuds Pro</td><td>1</td><td>₱2,999</td></tr>
+    <tr><td>USB-C Fast Charger 30W</td><td>1</td><td>₱799</td></tr>
+  </table>
+
+  <h2>Payment Summary</h2>
+  <p>Subtotal: ₱3,798</p>
+  <p>Shipping: ₱100</p>
+  <p><strong>Total: ₱3,898</strong></p>
+
+  <h2>Shipping Address</h2>
+  <p>
+    Ren Amamiya<br>
+    Blk 5 Lot 12, Sampaguita St.<br>
+    Biñan, Laguna 4024
+  </p>
+
+  <dialog id="cancelModal">
+    <form method="dialog">
+      <h2>Cancel order?</h2>
+      <p>This can't be undone.</p>
+      <button value="keep">Keep order</button>
+      <button value="cancel">Cancel order</button>
+    </form>
+  </dialog>
+</body>
+</html>
