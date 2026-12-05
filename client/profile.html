@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account — Overclock</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/css/theme.css" rel="stylesheet">
+</head>
+<body data-page="account">
+  <header id="site-header"></header>
+
+  <main class="container py-4">
+    <div class="profile-layout">
+      <!-- Sidebar -->
+      <aside class="card-oc">
+        <div class="profile-user">
+          <span class="avatar" style="width:46px;height:46px">JD</span>
+          <div><strong>Juan Dela Cruz</strong><span>customer@test.com</span></div>
+        </div>
+        <nav class="nav flex-column profile-nav" id="profileNav">
+          <a class="nav-link active" href="#overview" data-bs-toggle="tab"><i class="bi bi-grid"></i>Overview</a>
+          <a class="nav-link" href="#personal" data-bs-toggle="tab"><i class="bi bi-person"></i>Personal Information</a>
+          <a class="nav-link" href="#history" data-bs-toggle="tab"><i class="bi bi-box-seam"></i>Order History</a>
+          <a class="nav-link" href="#reviews" data-bs-toggle="tab"><i class="bi bi-star"></i>My Reviews</a>
+          <a class="nav-link" href="wishlist.html"><i class="bi bi-heart"></i>Wishlist</a>
+          <a class="nav-link" href="#settings" data-bs-toggle="tab"><i class="bi bi-gear"></i>Account Settings</a>
+          <a class="nav-link" href="#password" data-bs-toggle="tab"><i class="bi bi-lock"></i>Change Password</a>
+          <a class="nav-link" href="login.html"><i class="bi bi-box-arrow-right"></i>Log Out</a>
+        </nav>
+      </aside>
+
+      <div class="tab-content">
+        <!-- Overview -->
+        <section class="tab-pane fade show active" id="overview">
+          <div class="card-oc mb-3">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+              <div class="d-flex gap-3 align-items-center">
+                <span class="avatar" style="width:64px;height:64px;font-size:1.3rem;background:var(--oc-blue);color:#fff">JD</span>
+                <div>
+                  <h1 class="h4 fw-bold mb-0">Hi, Juan!</h1>
+                  <span class="text-muted small">Member since Mar 14, 2026 · Customer ID C001</span>
+                </div>
+              </div>
+              <span class="badge-status b-green">Active</span>
+            </div>
+            <div class="mini-stats">
+              <div class="mini-stat"><strong>6</strong><span>Total orders</span></div>
+              <div class="mini-stat"><strong>₱58,491</strong><span>Total spent</span></div>
+              <div class="mini-stat"><strong>3</strong><span>Wishlist items</span></div>
+            </div>
+          </div>
+
+          <div class="card-oc p-0">
+            <div class="d-flex justify-content-between align-items-center p-3 pb-0">
+              <h2 class="mb-0">Recent Orders</h2>
+              <a href="orders.html" class="btn btn-outline-secondary btn-sm">View All</a>
+            </div>
+            <div class="table-responsive mt-2">
+              <table class="table">
+                <thead><tr><th>Order</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td><strong>ORD-1014</strong></td><td>Dec 1, 2026</td><td>₱7,798</td><td><span class="badge-status b-amber">Pending</span></td><td><a href="order-details.html">View</a></td></tr>
+                  <tr><td><strong>ORD-1011</strong></td><td>Nov 28, 2026</td><td>₱6,499</td><td><span class="badge-status b-blue">Processing</span></td><td><a href="order-details.html">View</a></td></tr>
+                  <tr><td><strong>ORD-1008</strong></td><td>Nov 22, 2026</td><td>₱4,148</td><td><span class="badge-status b-blue">Shipped</span></td><td><a href="order-details.html">View</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Personal -->
+        <section class="tab-pane fade" id="personal">
+          <div class="card-oc">
+            <h2 class="mb-1">Personal Information</h2>
+            <p class="text-muted small mb-4">Update your details and default shipping address.</p>
+            <form onsubmit="return false">
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label" for="p-name">Full name</label><input class="form-control" id="p-name" value="Juan Dela Cruz"></div>
+                <div class="col-md-6"><label class="form-label" for="p-email">Email</label><input class="form-control" id="p-email" value="customer@test.com" disabled></div>
+                <div class="col-md-6"><label class="form-label" for="p-contact">Mobile number</label><input class="form-control" id="p-contact" value="0917 123 4567"></div>
+                <div class="col-md-6"><label class="form-label" for="p-birthday">Birthday</label><input class="form-control" type="date" id="p-birthday" value="1999-08-21"></div>
+                <div class="col-12">
+                  <label class="form-label" for="p-gender">Gender</label>
+                  <select class="form-select" id="p-gender"><option>Prefer not to say</option><option selected>Male</option><option>Female</option></select>
+                </div>
+                <div class="col-12"><hr class="my-1"><h3 class="h6 fw-bold mt-3">Default Shipping Address</h3></div>
+                <div class="col-12"><label class="form-label" for="p-address">House no., street, barangay</label><input class="form-control" id="p-address" value="123 Mabini St., Brgy. San Antonio"></div>
+                <div class="col-md-4"><label class="form-label" for="p-city">City</label><input class="form-control" id="p-city" value="Makati City"></div>
+                <div class="col-md-4"><label class="form-label" for="p-province">Province</label><input class="form-control" id="p-province" value="Metro Manila"></div>
+                <div class="col-md-4"><label class="form-label" for="p-zip">ZIP code</label><input class="form-control" id="p-zip" value="1203"></div>
+              </div>
+              <button class="btn btn-primary mt-4" type="submit">Save Changes</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- History -->
+        <section class="tab-pane fade" id="history">
+          <div class="card-oc p-0">
+            <div class="d-flex justify-content-between align-items-center p-3 pb-0">
+              <h2 class="mb-0">Order History</h2>
+              <a href="orders.html" class="btn btn-primary btn-sm">Track Orders</a>
+            </div>
+            <div class="table-responsive mt-2">
+              <table class="table">
+                <thead><tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td><strong>ORD-1014</strong></td><td>Dec 1, 2026</td><td>2</td><td>₱7,798</td><td>GCash</td><td><span class="badge-status b-amber">Pending</span></td><td><a href="order-details.html">Details</a></td></tr>
+                  <tr><td><strong>ORD-1011</strong></td><td>Nov 28, 2026</td><td>1</td><td>₱6,499</td><td>Card</td><td><span class="badge-status b-blue">Processing</span></td><td><a href="order-details.html">Details</a></td></tr>
+                  <tr><td><strong>ORD-1008</strong></td><td>Nov 22, 2026</td><td>2</td><td>₱4,148</td><td>COD</td><td><span class="badge-status b-blue">Shipped</span></td><td><a href="order-details.html">Details</a></td></tr>
+                  <tr><td><strong>ORD-1005</strong></td><td>Nov 9, 2026</td><td>1</td><td>₱32,999</td><td>Card</td><td><span class="badge-status b-red">Cancelled</span></td><td><a href="order-details.html">Details</a></td></tr>
+                  <tr><td><strong>ORD-1003</strong></td><td>Oct 30, 2026</td><td>2</td><td>₱6,198</td><td>GCash</td><td><span class="badge-status b-green">Delivered</span></td><td><a href="order-details.html">Details</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Reviews -->
+        <section class="tab-pane fade" id="reviews">
+          <div class="card-oc">
+            <h2 class="mb-3">My Reviews</h2>
+            <div class="list-item">
+              <div class="ph-img" style="width:64px"></div>
+              <div class="list-main">
+                <a href="product.html"><strong>VX-K75 Pro Mechanical Keyboard</strong></a>
+                <span>Reviewed on Nov 2, 2026</span>
+                <div class="stars mt-1">★★★★★</div>
+                <p class="mb-0 mt-1" style="font-size:.85rem"><strong>Best keyboard I've owned.</strong> Switches feel smooth and the build is really solid.</p>
+              </div>
+              <span class="badge-status b-green">Approved</span>
+            </div>
+            <div class="list-item">
+              <div class="ph-img" style="width:64px"></div>
+              <div class="list-main">
+                <a href="product.html"><strong>Glide M3 Ultralight Mouse</strong></a>
+                <span>Reviewed on Nov 5, 2026</span>
+                <div class="stars mt-1">★★★★★</div>
+                <p class="mb-0 mt-1" style="font-size:.85rem"><strong>So light!</strong> Huge upgrade from my old mouse. Aim feels more precise in shooters.</p>
+              </div>
+              <span class="badge-status b-green">Approved</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Settings -->
+        <section class="tab-pane fade" id="settings">
+          <div class="card-oc mb-3">
+            <h2 class="mb-1">Account Settings</h2>
+            <p class="text-muted small">Choose how we contact you.</p>
+            <div class="setting-row"><div><strong>Order updates</strong><span>Email me when my order status changes.</span></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" checked></div></div>
+            <div class="setting-row"><div><strong>SMS notifications</strong><span>Text me delivery updates.</span></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" checked></div></div>
+            <div class="setting-row"><div><strong>Promotions &amp; deals</strong><span>Receive sale announcements and vouchers.</span></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox"></div></div>
+            <div class="setting-row"><div><strong>Back-in-stock alerts</strong><span>Notify me when wishlist items are available.</span></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" checked></div></div>
+            <button class="btn btn-primary mt-3" type="button">Save Settings</button>
+          </div>
+          <div class="card-oc" style="border-color:#FECACA">
+            <h2 class="mb-1">Delete Account</h2>
+            <p class="text-muted small">Permanently remove your account and order history.</p>
+            <button class="btn btn-outline-secondary" type="button">Request Account Deletion</button>
+          </div>
+        </section>
+
+        <!-- Password -->
+        <section class="tab-pane fade" id="password">
+          <div class="card-oc" style="max-width:560px">
+            <h2 class="mb-1">Change Password</h2>
+            <p class="text-muted small mb-4">Use at least 8 characters with a mix of letters and numbers.</p>
+            <form onsubmit="return false">
+              <div class="mb-3"><label class="form-label" for="current-password">Current password</label><input class="form-control" type="password" id="current-password"></div>
+              <div class="mb-3"><label class="form-label" for="new-password">New password</label><input class="form-control" type="password" id="new-password"></div>
+              <div class="mb-3"><label class="form-label" for="confirm-password">Confirm new password</label><input class="form-control" type="password" id="confirm-password"></div>
+              <button class="btn btn-primary" type="submit">Update Password</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/helpers.js"></script>
+  <script src="../assets/js/profile-reviews.js"></script>
+</body>
+</html>
