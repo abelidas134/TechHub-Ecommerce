@@ -4,90 +4,116 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Checkout | TechHub</title>
-    <script src="app.js" defer></script>
+    <style>
+      :root { --ink:#172033; --muted:#6b7280; --line:#e7e9ef; --navy:#1f2937; --accent:#2563eb; --soft:#f6f8fb; --green:#16803a; }
+      * { box-sizing:border-box; }
+      body { margin:0; font-family:Inter,Segoe UI,Arial,sans-serif; color:var(--ink); background:#f3f5f8; }
+      header { height:76px; display:flex; align-items:center; justify-content:space-between; max-width:1180px; margin:auto; padding:0 28px; }
+      header a.brand { color:var(--ink); text-decoration:none; font-size:22px; font-weight:800; }
+      nav { display:flex; gap:28px; }
+      nav a { color:#64748b; text-decoration:none; font-weight:700; font-size:14px; }
+      nav a.active { color:var(--ink); }
+      .demo { border:1px solid var(--line); background:white; border-radius:999px; padding:8px 12px; color:#64748b; font-size:13px; }
+      main { max-width:1180px; margin:18px auto 60px; padding:0 28px; }
+      .breadcrumb { color:#8b94a5; font-size:13px; margin-bottom:8px; }
+      h1 { margin:0 0 6px; font-size:34px; letter-spacing:-1px; }
+      .intro { color:var(--muted); margin:0 0 24px; }
+      #notice { border-left:4px solid #ef4444; background:#fff1f1; padding:12px 14px; border-radius:8px; }
+      #checkout-form { display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:22px; align-items:start; }
+      .checkout-column { display:grid; gap:22px; }
+      section, aside { background:white; border:1px solid var(--line); border-radius:14px; box-shadow:0 8px 24px rgba(31,41,55,.04); }
+      section { padding:24px; }
+      aside { padding:24px; position:sticky; top:18px; }
+      h2 { font-size:18px; margin:0 0 20px; }
+      .field-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+      .field-grid .wide { grid-column:1/-1; }
+      label.field { display:grid; gap:7px; color:#374151; font-size:13px; font-weight:700; }
+      input[type=text], input[type=email], input[type=tel] { width:100%; height:46px; border:1px solid #dfe3ea; border-radius:8px; padding:0 12px; font:inherit; color:var(--ink); background:white; }
+      input:focus { outline:3px solid rgba(37,99,235,.12); border-color:#93b4f7; }
+      .payment-options { display:grid; gap:10px; }
+      .payment-option { display:flex; align-items:center; gap:12px; border:1px solid var(--line); border-radius:10px; padding:14px; cursor:pointer; }
+      .payment-option:has(input:checked) { border-color:#85a9f4; background:#f7faff; }
+      .payment-option input { accent-color:var(--accent); }
+      .payment-option strong { display:block; font-size:14px; }
+      .payment-option small { display:block; color:var(--muted); margin-top:3px; }
+      #cart-items { list-style:none; padding:0; margin:0 0 18px; border-top:1px solid var(--line); }
+      #cart-items li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 12px; border-bottom:1px solid var(--line); padding:16px 0; }
+      #cart-items li label { font-weight:750; font-size:14px; }
+      #cart-items li p { grid-column:1; margin:0; color:var(--muted); font-size:12px; }
+      #cart-items li > span { grid-column:2; grid-row:1/3; display:flex; align-items:center; gap:6px; }
+      #cart-items button { width:28px; height:28px; border:1px solid var(--line); border-radius:6px; background:white; font-size:16px; cursor:pointer; }
+      #cart-empty-message { padding:10px; background:#fff7ed; color:#9a5b10; border-radius:8px; font-size:13px; }
+      .totals { display:grid; gap:11px; border-top:1px solid var(--line); padding-top:16px; }
+      .totals p { display:flex; justify-content:space-between; margin:0; color:var(--muted); }
+      .totals p:last-child { color:var(--ink); font-size:18px; padding-top:10px; border-top:1px dashed var(--line); }
+      .place-order-button { width:100%; height:48px; margin-top:18px; border:0; border-radius:9px; background:var(--navy); color:white; font-weight:800; cursor:pointer; }
+      .place-order-button:disabled { opacity:.45; cursor:not-allowed; }
+      #confirmation, #orders { margin-top:22px; }
+      #confirmation { border-left:4px solid var(--green); }
+      #order-history { margin:0; padding-left:18px; color:var(--muted); }
+      @media(max-width:860px) { #checkout-form { grid-template-columns:1fr; } aside { position:static; order:-1; } header { height:auto; padding-top:18px; } nav { display:none; } }
+      @media(max-width:560px) { main,header { padding-left:16px; padding-right:16px; } .field-grid { grid-template-columns:1fr; } .field-grid .wide { grid-column:auto; } h1 { font-size:28px; } }
+    </style>
   </head>
   <body>
     <header>
-      <a href="#" aria-label="TechHub home">TechHub</a>
+      <a class="brand" href="#" aria-label="TechHub home">TechHub</a>
       <nav aria-label="Main navigation">
-        <a href="#checkout">Checkout</a>
-        <a href="#orders">My orders</a>
+        <a class="active" href="checkout.html">Checkout</a>
+        <a href="payments.html">Payments</a>
+        <a href="#orders">My Orders</a>
       </nav>
-      <span>Demo checkout</span>
+      <span class="demo">Demo checkout</span>
     </header>
 
     <main id="checkout">
-      <p>Cart / Checkout</p>
+      <p class="breadcrumb">Cart / Checkout</p>
       <h1>Checkout</h1>
-      <p>Enter your details, choose which cart items to order, and place a demo order.</p>
+      <p class="intro">Enter your details, choose which cart items to order, and place a demo order.</p>
 
       <p id="notice" role="status" aria-live="polite" hidden></p>
 
       <form id="checkout-form">
-        <section aria-labelledby="shipping-heading">
-          <h2 id="shipping-heading">Shipping information</h2>
-          <p>
-            <label>First name
-              <input name="firstName" autocomplete="given-name" required>
-            </label>
-          </p>
-          <p>
-            <label>Last name
-              <input name="lastName" autocomplete="family-name" required>
-            </label>
-          </p>
-          <p>
-            <label>Email address
-              <input name="email" type="email" autocomplete="email" required>
-            </label>
-          </p>
-          <p>
-            <label>Phone number
-              <input name="phone" type="tel" autocomplete="tel" required>
-            </label>
-          </p>
-          <p>
-            <label>Street address
-              <input name="address" autocomplete="street-address" required>
-            </label>
-          </p>
-          <p>
-            <label>City
-              <input name="city" autocomplete="address-level2" required>
-            </label>
-          </p>
-          <p>
-            <label>Postal code
-              <input name="postalCode" autocomplete="postal-code" required>
-            </label>
-          </p>
-        </section>
+        <div class="checkout-column">
+          <section aria-labelledby="shipping-heading">
+            <h2 id="shipping-heading">Shipping information</h2>
+            <div class="field-grid">
+              <label class="field">First name <input name="firstName" type="text" autocomplete="given-name" required></label>
+              <label class="field">Last name <input name="lastName" type="text" autocomplete="family-name" required></label>
+              <label class="field">Email address <input name="email" type="email" autocomplete="email" required></label>
+              <label class="field">Phone number <input name="phone" type="tel" autocomplete="tel" required></label>
+              <label class="field wide">Street address <input name="address" type="text" autocomplete="street-address" required></label>
+              <label class="field">City <input name="city" type="text" autocomplete="address-level2" required></label>
+              <label class="field">Postal code <input name="postalCode" type="text" autocomplete="postal-code" required></label>
+            </div>
+          </section>
+
+          <section aria-labelledby="payment-heading">
+            <h2 id="payment-heading">Payment method</h2>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="cod" checked>
+                <span><strong>Cash on delivery</strong><small>Pay when your order arrives</small></span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="gcash">
+                <span><strong>GCash</strong><small>Simulated digital payment</small></span>
+              </label>
+            </div>
+          </section>
+        </div>
 
         <aside aria-labelledby="summary-heading">
-          <h2 id="summary-heading">Your cart (<span id="item-count">0</span>)</h2>
-          <p>Cart is a demonstrator for groundwork testing - not integrated to final.</p>
-          <p>Check the items to include in this order. The total updates automatically.</p>
+          <h2 id="summary-heading">Order summary</h2>
           <p id="cart-empty-message" role="status" hidden>Your cart is empty. Increase an item quantity to continue.</p>
           <ul id="cart-items"></ul>
-          <p>Subtotal: <strong id="subtotal"></strong></p>
-          <p>Shipping: <strong>FREE</strong></p>
-          <p>Total: <strong id="total" aria-live="polite"></strong></p>
+          <div class="totals">
+            <p><span>Subtotal (<span id="item-count">0</span> items)</span><strong id="subtotal"></strong></p>
+            <p><span>Shipping</span><strong>FREE</strong></p>
+            <p><span>Total</span><strong id="total" aria-live="polite"></strong></p>
+          </div>
+          <button class="place-order-button" type="submit">Place demo order</button>
         </aside>
-
-        <section aria-labelledby="payment-heading">
-          <h2 id="payment-heading">Payment method</h2>
-          <label>
-            <input type="radio" name="paymentMethod" value="cod" checked>
-            Cash on delivery
-          </label>
-          <label>
-            <input type="radio" name="paymentMethod" value="gcash">
-            GCash (simulated)
-          </label>
-          <p>Demo only. No real payment will be collected.</p>
-        </section>
-
-        <button class="place-order-button" type="submit">Place demo order</button>
       </form>
 
       <section id="confirmation" aria-live="polite" hidden>
@@ -97,9 +123,228 @@
 
       <section id="orders" aria-labelledby="orders-heading">
         <h2 id="orders-heading">Recent orders</h2>
-        <p>Recent orders cached in this browser.</p>
+        <p>Recent purchases are loaded from the shared purchases JSON file.</p>
         <ul id="order-history"></ul>
       </section>
     </main>
+    <script>
+      const CART_KEY = "techhub.checkout.cart";
+      const DEFAULT_CART = [
+        { id: "poco-x8-pro", name: "Poco X8 Pro", detail: "Smartphone", price: 17099, quantity: 1, selected: true },
+        { id: "poco-x8-pro-max", name: "Poco X8 Pro Max", detail: "Smartphone", price: 25999, quantity: 1, selected: true }
+      ];
+      const peso = new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" });
+      const form = document.querySelector("#checkout-form");
+      const cartItems = document.querySelector("#cart-items");
+      const cartEmptyMessage = document.querySelector("#cart-empty-message");
+      const notice = document.querySelector("#notice");
+      const confirmation = document.querySelector("#confirmation");
+      const confirmationMessage = document.querySelector("#confirmation-message");
+      const placeOrderButton = document.querySelector(".place-order-button");
+      const defaultItems = new Map(DEFAULT_CART.map((item) => [item.id, item]));
+      let storageIssue = "";
+
+      function readStorage(key, fallback) {
+        try {
+          const stored = localStorage.getItem(key);
+          return stored === null ? fallback : JSON.parse(stored);
+        } catch (error) {
+          console.error(`Unable to read ${key} from local storage.`, error);
+          storageIssue = "Browser storage is unavailable; changes may not be saved.";
+          return fallback;
+        }
+      }
+
+      function writeStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (error) {
+          console.error(`Unable to save ${key} to local storage.`, error);
+          return false;
+        }
+      }
+
+      const storedCart = readStorage(CART_KEY, DEFAULT_CART);
+      const validStoredCart = Array.isArray(storedCart)
+        ? storedCart
+          .filter((item) => item && defaultItems.has(item.id)
+            && Number.isInteger(item.quantity) && item.quantity >= 0 && item.quantity <= 99)
+          .map((item) => ({
+            ...defaultItems.get(item.id),
+            quantity: item.quantity,
+            selected: item.selected !== false
+          }))
+        : null;
+      let cart = validStoredCart && validStoredCart.length > 0
+        ? validStoredCart
+        : Array.isArray(storedCart) && storedCart.length === 0
+          ? DEFAULT_CART.map((item) => ({ ...item, quantity: 0 }))
+          : DEFAULT_CART.map((item) => ({ ...item }));
+      let orders = [];
+
+      function showNotice(message) {
+        notice.textContent = message;
+        notice.hidden = false;
+      }
+
+      function getSelectedItems() {
+        return cart.filter((item) => item.selected && item.quantity > 0);
+      }
+
+      function renderTotals() {
+        const selectedItems = getSelectedItems();
+        const quantity = selectedItems.reduce((sum, item) => sum + item.quantity, 0);
+        const total = selectedItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        document.querySelector("#item-count").textContent = String(quantity);
+        document.querySelector("#subtotal").textContent = peso.format(total);
+        document.querySelector("#total").textContent = peso.format(total);
+        cartEmptyMessage.hidden = cart.some((item) => item.quantity > 0);
+        placeOrderButton.disabled = selectedItems.length === 0;
+      }
+
+      function createQuantityButton(label, action, item) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.dataset.action = action;
+        button.dataset.id = item.id;
+        button.disabled = action === "increase" && item.quantity >= 99;
+        button.setAttribute("aria-label", `${action === "increase" ? "Increase" : "Decrease"} ${item.name} quantity`);
+        return button;
+      }
+
+      function renderCart() {
+        cartItems.replaceChildren();
+        cart.forEach((item) => {
+          const row = document.createElement("li");
+          const label = document.createElement("label");
+          const checkbox = document.createElement("input");
+          const detail = document.createElement("p");
+          const controls = document.createElement("span");
+          const quantity = document.createElement("span");
+          checkbox.type = "checkbox";
+          checkbox.checked = item.selected;
+          checkbox.setAttribute("aria-label", `Include ${item.name} in this order`);
+          checkbox.addEventListener("change", () => {
+            item.selected = checkbox.checked;
+            if (!writeStorage(CART_KEY, cart)) showNotice("Your selection could not be saved on this device.");
+            renderTotals();
+          });
+          label.append(checkbox, ` ${item.name}`);
+          detail.textContent = `${item.detail} - ${peso.format(item.price)} each`;
+          quantity.textContent = ` Quantity: ${item.quantity} `;
+          controls.append(
+            createQuantityButton("-", "decrease", item),
+            quantity,
+            createQuantityButton("+", "increase", item)
+          );
+          row.append(label, detail, controls);
+          cartItems.append(row);
+        });
+        renderTotals();
+      }
+
+      function updateCart(itemId, action) {
+        cart = cart.map((item) => {
+          if (item.id !== itemId) return item;
+          const quantity = action === "increase"
+            ? Math.min(99, item.quantity + 1)
+            : Math.max(0, item.quantity - 1);
+          return { ...item, quantity };
+        });
+        if (!writeStorage(CART_KEY, cart)) showNotice("Your cart changes could not be saved on this device.");
+        renderCart();
+      }
+
+      function renderOrders() {
+        const history = document.querySelector("#order-history");
+        history.replaceChildren();
+        if (orders.length === 0) {
+          const emptyMessage = document.createElement("li");
+          emptyMessage.textContent = "Your placed orders will appear here.";
+          history.append(emptyMessage);
+          return;
+        }
+        orders.slice().reverse().forEach((order) => {
+          const row = document.createElement("li");
+          row.textContent = `${order.id} - ${order.date || "Date unavailable"} - ${peso.format(Number(order.total) || 0)} - ${order.paymentStatus || "Status unavailable"}`;
+          history.append(row);
+        });
+      }
+
+      async function loadOrders() {
+        try {
+          const response = await fetch("save-purchase/save-purchase.php", { headers: { "Accept": "application/json" } });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || "Purchase records could not be loaded.");
+          if (!Array.isArray(result.purchases)) throw new Error("The server response did not include purchase records.");
+          orders = result.purchases;
+          renderOrders();
+        } catch (error) {
+          console.error("Unable to load purchase records.", error);
+          showNotice(error instanceof Error
+            ? error.message
+            : "Start Apache in XAMPP and open this page through http://localhost to load purchases.");
+        }
+      }
+
+      cartItems.addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-action]");
+        if (button) updateCart(button.dataset.id, button.dataset.action);
+      });
+
+      form.addEventListener("input", () => {
+        notice.hidden = true;
+      });
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        notice.hidden = true;
+        const selectedItems = getSelectedItems();
+        if (selectedItems.length === 0) {
+          showNotice("Select at least one item before placing an order.");
+          return;
+        }
+
+        const data = new FormData(form);
+        const request = Object.fromEntries(new FormData(form));
+        request.items = selectedItems.map(({ id, quantity }) => ({ id, quantity }));
+        placeOrderButton.disabled = true;
+        try {
+          const response = await fetch("save-purchase/save-purchase.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(request)
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || `The purchase could not be saved (HTTP ${response.status}).`);
+          if (!result.purchase) throw new Error("The server response did not include the saved purchase.");
+
+          const purchase = result.purchase;
+          orders = [...orders, purchase];
+          const purchasedItemIds = new Set(purchase.items.map((item) => item.id));
+          cart = cart.map((item) => purchasedItemIds.has(item.id) ? { ...item, quantity: 0 } : item);
+          const cartSaved = writeStorage(CART_KEY, cart);
+          renderCart();
+          renderOrders();
+          confirmationMessage.textContent = `Thanks, ${purchase.customer}. Purchase ${purchase.id} includes ${purchase.items.map((item) => `${item.name} x${item.quantity}`).join(", ")} for ${peso.format(purchase.total)}. ${purchase.paymentStatus}. Saved to purchases/purchases.json.`;
+          confirmation.hidden = false;
+          form.reset();
+          if (!cartSaved) showNotice("The purchase was saved, but the updated cart could not be saved on this device.");
+          document.querySelector("#orders").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } catch (error) {
+          console.error("Unable to submit checkout purchase.", error);
+          showNotice(error instanceof Error ? error.message : "The purchase could not be saved. Try again.");
+        } finally {
+          renderTotals();
+        }
+      });
+
+      renderCart();
+      renderOrders();
+      if (storageIssue) showNotice(storageIssue);
+      loadOrders();
+    </script>
   </body>
 </html>

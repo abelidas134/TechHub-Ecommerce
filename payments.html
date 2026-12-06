@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Payments | TechHub</title>
+    <style>
+      :root { --ink:#172033; --muted:#778195; --line:#e7e9ef; --navy:#202937; --green:#16803a; --blue:#2563eb; --soft:#f4f6f9; }
+      * { box-sizing:border-box; }
+      body { margin:0; font-family:Inter,Segoe UI,Arial,sans-serif; background:#f3f5f8; color:var(--ink); }
+      header { height:76px; background:white; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:0 32px; }
+      .brand { color:var(--ink); text-decoration:none; font-size:22px; font-weight:800; }
+      nav { display:flex; align-items:center; gap:28px; }
+      nav a { color:#64748b; text-decoration:none; font-weight:700; font-size:14px; }
+      nav a.active { color:var(--ink); }
+      main { max-width:1180px; margin:30px auto 60px; padding:0 28px; }
+      .title-row { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:22px; }
+      h1 { margin:0 0 5px; font-size:32px; letter-spacing:-1px; }
+      .subtitle { color:var(--muted); margin:0; }
+      .export-button { height:42px; border:1px solid #dfe3ea; border-radius:8px; background:white; color:var(--ink); font-weight:750; padding:0 14px; cursor:pointer; }
+      .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:20px; }
+      .stat { background:white; border:1px solid var(--line); border-radius:12px; padding:18px; box-shadow:0 8px 24px rgba(31,41,55,.035); }
+      .stat-label { color:var(--muted); font-size:13px; }
+      .stat-value { display:block; margin-top:10px; font-size:24px; font-weight:800; }
+      .stat-note { display:block; margin-top:6px; color:#8790a1; font-size:12px; }
+      .payments-layout { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:20px; align-items:start; }
+      .panel { background:white; border:1px solid var(--line); border-radius:12px; box-shadow:0 8px 24px rgba(31,41,55,.035); }
+      .table-panel { overflow:hidden; }
+      .panel-heading { display:flex; align-items:center; justify-content:space-between; height:64px; padding:0 20px; border-bottom:1px solid var(--line); }
+      .panel-heading h2,.methods h2 { font-size:16px; margin:0; }
+      .record-count { color:var(--muted); font-size:12px; }
+      .table-wrap { overflow-x:auto; }
+      table { width:100%; border-collapse:collapse; }
+      th { text-align:left; color:#8790a1; background:#fafbfc; font-size:11px; text-transform:uppercase; letter-spacing:.06em; padding:12px 16px; }
+      td { border-top:1px solid var(--line); padding:14px 16px; font-size:13px; white-space:nowrap; }
+      tbody tr { cursor:pointer; }
+      tbody tr:hover { background:#f8fafc; }
+      .status { display:inline-block; border-radius:999px; padding:5px 9px; font-size:11px; font-weight:800; }
+      .status.paid { background:#edf8f0; color:var(--green); }
+      .status.due { background:#fff4df; color:#9a6508; }
+      .methods { padding:20px; }
+      .method-list { display:grid; gap:10px; margin-top:16px; }
+      .method { display:flex; align-items:center; justify-content:space-between; border:1px solid var(--line); border-radius:9px; padding:12px; }
+      .method-name { font-size:13px; font-weight:750; }
+      .method-count { color:var(--muted); font-size:12px; }
+      dialog { width:min(520px,calc(100% - 32px)); border:0; border-radius:14px; padding:0; color:var(--ink); box-shadow:0 24px 80px rgba(23,32,51,.24); }
+      dialog::backdrop { background:rgba(23,32,51,.48); }
+      .modal-head { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding:18px 20px; }
+      .modal-head h2 { margin:0; font-size:18px; }
+      .close-modal { border:0; background:transparent; font-size:22px; cursor:pointer; }
+      .modal-body { padding:20px; }
+      .detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+      .detail-grid div { border-bottom:1px solid var(--line); padding-bottom:10px; }
+      .detail-grid strong { display:block; margin-bottom:5px; font-size:12px; color:var(--muted); }
+      .detail-grid span { font-size:14px; }
+      @media(max-width:900px) { .stats { grid-template-columns:repeat(2,1fr); } .payments-layout { grid-template-columns:1fr; } .methods { order:-1; } }
+      @media(max-width:560px) { header { height:auto; padding:16px; } nav a:not(.active) { display:none; } main { padding:0 16px; } .title-row { align-items:flex-start; gap:16px; } .stats { grid-template-columns:1fr; } h1 { font-size:28px; } .detail-grid { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="checkout.html">TechHub</a>
+      <nav>
+        <a href="checkout.html">Checkout</a>
+        <a class="active" href="payments.html">Payments</a>
+        <a href="checkout.html#orders">My Orders</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="title-row">
+        <div><h1>Payments</h1><p class="subtitle">Review transactions and payment methods</p></div>
+        <button id="export-button" class="export-button" type="button">Export CSV</button>
+      </div>
+      <p id="payments-notice" role="status" hidden></p>
+
+      <section class="stats" aria-label="Payment summary">
+        <article class="stat"><span class="stat-label">Total revenue</span><strong class="stat-value" id="total-revenue">₱0</strong><span class="stat-note">All recorded orders</span></article>
+        <article class="stat"><span class="stat-label">Paid</span><strong class="stat-value" id="paid-total">₱0</strong><span class="stat-note">Simulated GCash payments</span></article>
+        <article class="stat"><span class="stat-label">Due</span><strong class="stat-value" id="due-total">₱0</strong><span class="stat-note">Cash on delivery</span></article>
+        <article class="stat"><span class="stat-label">Transactions</span><strong class="stat-value" id="transaction-count">0</strong><span class="stat-note">Total payment records</span></article>
+      </section>
+
+      <div class="payments-layout">
+        <section class="panel table-panel" aria-labelledby="records-heading">
+          <div class="panel-heading"><h2 id="records-heading">Payment records</h2><span class="record-count" id="record-count">0 records</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Transaction</th><th>Customer</th><th>Method</th><th>Status</th><th>Amount</th><th>Date</th></tr></thead>
+              <tbody id="payment-records"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="panel methods" aria-labelledby="methods-heading">
+          <h2 id="methods-heading">Payment methods</h2>
+          <div class="method-list" id="method-list"></div>
+        </aside>
+      </div>
+    </main>
+
+    <dialog id="transaction-modal">
+      <div class="modal-head"><h2>Transaction details</h2><button class="close-modal" type="button" aria-label="Close">×</button></div>
+      <div class="modal-body" id="transaction-details"></div>
+    </dialog>
+    <script>
+      const peso = new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" });
+      const notice = document.querySelector("#payments-notice");
+      let payments = [];
+
+      function showNotice(message) {
+        notice.textContent = message;
+        notice.hidden = false;
+      }
+
+      function isPaid(payment) {
+        return payment.paymentMethod === "GCash";
+      }
+
+      function formatDate(date) {
+        const value = new Date(date);
+        return Number.isNaN(value.getTime())
+          ? "Unknown"
+          : value.toLocaleDateString("en-PH", { month: "short", day: "numeric", year: "numeric" });
+      }
+
+      function appendDetail(container, label, value) {
+        const cell = document.createElement("div");
+        const heading = document.createElement("strong");
+        const content = document.createElement("span");
+        heading.textContent = label;
+        content.textContent = value || "-";
+        cell.append(heading, content);
+        container.append(cell);
+      }
+
+      function openTransaction(payment) {
+        const address = payment.shippingAddress || {};
+        const details = document.querySelector("#transaction-details");
+        const grid = document.createElement("div");
+        grid.className = "detail-grid";
+        appendDetail(grid, "Transaction ID", payment.id);
+        appendDetail(grid, "Amount", peso.format(Number(payment.total) || 0));
+        appendDetail(grid, "Customer", payment.customer);
+        appendDetail(grid, "Payment method", payment.paymentMethod);
+        appendDetail(grid, "Status", payment.paymentStatus);
+        appendDetail(grid, "Date", formatDate(payment.date));
+        appendDetail(grid, "Email", payment.email);
+        appendDetail(grid, "Shipping address", `${address.street || "-"}, ${address.city || "-"} ${address.postalCode || ""}`);
+        details.replaceChildren(grid);
+        document.querySelector("#transaction-modal").showModal();
+      }
+
+      function renderPayments() {
+        const paid = payments.filter(isPaid);
+        const due = payments.filter((payment) => !isPaid(payment));
+        const paidTotal = paid.reduce((sum, payment) => sum + (Number(payment.total) || 0), 0);
+        const dueTotal = due.reduce((sum, payment) => sum + (Number(payment.total) || 0), 0);
+        document.querySelector("#total-revenue").textContent = peso.format(paidTotal + dueTotal);
+        document.querySelector("#paid-total").textContent = peso.format(paidTotal);
+        document.querySelector("#due-total").textContent = peso.format(dueTotal);
+        document.querySelector("#transaction-count").textContent = String(payments.length);
+        document.querySelector("#record-count").textContent = `${payments.length} record${payments.length === 1 ? "" : "s"}`;
+
+        const tbody = document.querySelector("#payment-records");
+        tbody.replaceChildren();
+        if (payments.length === 0) {
+          const row = document.createElement("tr");
+          const cell = document.createElement("td");
+          cell.colSpan = 6;
+          cell.textContent = "No payment records yet.";
+          row.append(cell);
+          tbody.append(row);
+        } else {
+          payments.slice().reverse().forEach((payment) => {
+            const paidMethod = isPaid(payment);
+            const row = document.createElement("tr");
+            const idCell = document.createElement("td");
+            const id = document.createElement("strong");
+            id.textContent = payment.id;
+            idCell.append(id);
+            const customer = document.createElement("td");
+            customer.textContent = payment.customer || "-";
+            const method = document.createElement("td");
+            method.textContent = payment.paymentMethod || "-";
+            const statusCell = document.createElement("td");
+            const status = document.createElement("span");
+            status.className = `status ${paidMethod ? "paid" : "due"}`;
+            status.textContent = payment.paymentStatus || (paidMethod ? "Paid" : "Due");
+            statusCell.append(status);
+            const amount = document.createElement("td");
+            const amountValue = document.createElement("strong");
+            amountValue.textContent = peso.format(Number(payment.total) || 0);
+            amount.append(amountValue);
+            const date = document.createElement("td");
+            date.textContent = formatDate(payment.date);
+            row.append(idCell, customer, method, statusCell, amount, date);
+            row.addEventListener("click", () => openTransaction(payment));
+            tbody.append(row);
+          });
+        }
+
+        const methods = document.querySelector("#method-list");
+        methods.replaceChildren();
+        [
+          ["GCash", paid.length, "payment"],
+          ["Cash on delivery", due.length, "order"]
+        ].forEach(([name, count, noun]) => {
+          const item = document.createElement("div");
+          item.className = "method";
+          const methodName = document.createElement("span");
+          methodName.className = "method-name";
+          methodName.textContent = name;
+          const methodCount = document.createElement("span");
+          methodCount.className = "method-count";
+          methodCount.textContent = `${count} ${noun}${count === 1 ? "" : "s"}`;
+          item.append(methodName, methodCount);
+          methods.append(item);
+        });
+      }
+
+      document.querySelector("#export-button").addEventListener("click", () => {
+        const rows = [["Transaction ID", "Customer", "Method", "Status", "Amount", "Date"], ...payments.map((payment) => [
+          payment.id, payment.customer, payment.paymentMethod, payment.paymentStatus, payment.total, payment.date
+        ])];
+        const csv = rows.map((row) => row.map((value) => `"${String(value ?? "").replaceAll('"', '""')}"`).join(",")).join("\n");
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+        link.download = "techhub-payments.csv";
+        link.click();
+        URL.revokeObjectURL(link.href);
+      });
+
+      document.querySelector(".close-modal").addEventListener("click", () => document.querySelector("#transaction-modal").close());
+      document.querySelector("#transaction-modal").addEventListener("click", (event) => {
+        if (event.target === event.currentTarget) event.currentTarget.close();
+      });
+
+      async function loadPayments() {
+        try {
+          const response = await fetch("save-purchase/save-purchase.php", { headers: { "Accept": "application/json" } });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || "Payment records could not be loaded.");
+          if (!Array.isArray(result.purchases)) throw new Error("The server response did not include purchase records.");
+          payments = result.purchases;
+        } catch (error) {
+          console.error("Unable to load payment records.", error);
+          showNotice(error instanceof Error
+            ? error.message
+            : "Start Apache in XAMPP and open this page through http://localhost to load purchases.");
+        }
+        renderPayments();
+      }
+
+      loadPayments();
+    </script>
+  </body>
+</html>

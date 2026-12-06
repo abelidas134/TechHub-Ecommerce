@@ -1,0 +1,25 @@
+[
+    {
+        "id": "TH-20261206020021-FADC4E",
+        "date": "2026-12-06T02:00:21+00:00",
+        "customer": "lorem ipsum",
+        "email": "loremipsum@email.com",
+        "phone": "93292010",
+        "shippingAddress": {
+            "street": "lorem ipsum",
+            "city": "lorem ipsum",
+            "postalCode": "2222"
+        },
+        "items": [
+            {
+                "id": "poco-x8-pro",
+                "name": "Poco X8 Pro",
+                "price": 17099,
+                "quantity": 1
+            }
+        ],
+        "total": 17099,
+        "paymentMethod": "GCash",
+        "paymentStatus": "Paid (simulated)"
+    }
+]

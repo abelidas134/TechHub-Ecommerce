@@ -8,8 +8,38 @@ function respond($status, $payload)
     exit;
 }
 
+function isListArray($value)
+{
+    return is_array($value)
+        && ($value === [] || array_keys($value) === range(0, count($value) - 1));
+}
+
+$storagePath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'purchases' . DIRECTORY_SEPARATOR . 'purchases.json';
+
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    if (!is_file($storagePath)) {
+        respond(200, ['purchases' => []]);
+    }
+
+    $storageFile = fopen($storagePath, 'r');
+    if ($storageFile === false || !flock($storageFile, LOCK_SH)) {
+        if ($storageFile !== false) {
+            fclose($storageFile);
+        }
+        respond(500, ['error' => 'Purchase records could not be opened.']);
+    }
+    $contents = stream_get_contents($storageFile);
+    flock($storageFile, LOCK_UN);
+    fclose($storageFile);
+    $purchases = $contents === '' ? [] : json_decode($contents, true);
+    if (!isListArray($purchases) || ($contents !== '' && json_last_error() !== JSON_ERROR_NONE)) {
+        respond(500, ['error' => 'Purchase storage file contains invalid JSON.']);
+    }
+    respond(200, ['purchases' => $purchases]);
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    respond(405, ['error' => 'Only POST requests are accepted.']);
+    respond(405, ['error' => 'Only GET and POST requests are accepted.']);
 }
 
 $request = json_decode(file_get_contents('php://input'), true);
@@ -54,7 +84,7 @@ $catalog = [
     'poco-x8-pro-max' => ['name' => 'Poco X8 Pro Max', 'price' => 25999]
 ];
 $requestedItems = $request['items'] ?? null;
-if (!is_array($requestedItems) || count($requestedItems) === 0 || count($requestedItems) > count($catalog)) {
+if (!isListArray($requestedItems) || count($requestedItems) === 0 || count($requestedItems) > count($catalog)) {
     respond(422, ['error' => 'Select one or more valid cart items.']);
 }
 
@@ -86,7 +116,7 @@ foreach ($requestedItems as $requestedItem) {
     $total += $product['price'] * $quantity;
 }
 
-$order = [
+$purchase = [
     'id' => 'TH-' . gmdate('YmdHis') . '-' . strtoupper(bin2hex(random_bytes(3))),
     'date' => gmdate(DATE_ATOM),
     'customer' => $customer['firstName'] . ' ' . $customer['lastName'],
@@ -103,32 +133,30 @@ $order = [
     'paymentStatus' => $paymentMethod === 'gcash' ? 'Paid (simulated)' : 'Payment due on delivery'
 ];
 
-$storageDirectory = __DIR__ . DIRECTORY_SEPARATOR . 'data';
+$storageDirectory = dirname($storagePath);
 if (!is_dir($storageDirectory) && !mkdir($storageDirectory, 0750, true) && !is_dir($storageDirectory)) {
-    respond(500, ['error' => 'Order storage directory could not be created.']);
+    respond(500, ['error' => 'Purchase storage directory could not be created.']);
 }
 
-$storagePath = $storageDirectory . DIRECTORY_SEPARATOR . 'orders.json';
 $storageFile = @fopen($storagePath, 'c+');
 if ($storageFile === false) {
-    respond(500, ['error' => 'Order storage file could not be opened.']);
+    respond(500, ['error' => 'Purchase storage file could not be opened.']);
 }
 if (!flock($storageFile, LOCK_EX)) {
     fclose($storageFile);
-    respond(500, ['error' => 'Order storage file could not be locked.']);
+    respond(500, ['error' => 'Purchase storage file could not be locked.']);
 }
 
 $contents = stream_get_contents($storageFile);
-$orders = $contents === '' ? [] : json_decode($contents, true);
-if (!is_array($orders) || !array_is_list($orders)
-    || ($contents !== '' && json_last_error() !== JSON_ERROR_NONE)) {
+$purchases = $contents === '' ? [] : json_decode($contents, true);
+if (!isListArray($purchases) || ($contents !== '' && json_last_error() !== JSON_ERROR_NONE)) {
     flock($storageFile, LOCK_UN);
     fclose($storageFile);
-    respond(500, ['error' => 'Order storage file contains invalid JSON.']);
+    respond(500, ['error' => 'Purchase storage file contains invalid JSON.']);
 }
 
-$orders[] = $order;
-$json = json_encode($orders, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+$purchases[] = $purchase;
+$json = json_encode($purchases, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
 rewind($storageFile);
 $written = ftruncate($storageFile, 0);
 $bytesWritten = 0;
@@ -145,7 +173,7 @@ flock($storageFile, LOCK_UN);
 fclose($storageFile);
 
 if (!$written) {
-    respond(500, ['error' => 'Order could not be written to the JSON file.']);
+    respond(500, ['error' => 'Purchase could not be written to the JSON file.']);
 }
 
-respond(201, ['order' => $order]);
+respond(201, ['purchase' => $purchase]);
