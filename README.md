@@ -3,7 +3,7 @@
 A PHP and MySQL/TiDB e-commerce web application deployed with Apache and Docker on Render.
 
 ## Live Demo & Repository
-- **Live URL:** https://techstore-lc3r.onrender.com
+- **Live URL:** [https://techstore-lc3r.onrender.com](https://techstore-lc3r.onrender.com/overclock(UI)/admin/reviews.php)
 - **Repository:** (https://github.com/abelidas134/TechHub-Ecommerce.git)
 
 ## Project Structure
