@@ -1,4 +1,3 @@
-
 (function () {
   "use strict";
 
@@ -8,9 +7,6 @@
 
   const isAdmin = body.classList.contains("admin-body");
 
-  // ==========================================
-  // HELPERS
-  // ==========================================
 
   function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, function (char) {
@@ -41,45 +37,32 @@
   }
 
 
-
   const logo = `
-    <img src="../assets/brand_kit/overclock.solidtypeface-w.png"
-      width="129" height="30" alt="Overclock">
+    <img class="oc-logo-image"
+      src="../assets/brand_kit/overclock.solidtypeface-w.png"
+      alt="Overclock">
   `;
 
- 
+
   function storeHeader(page) {
     const authenticated = body.dataset.authenticated === "1";
 
-      const accountLinks = authenticated
-        ? `
-          <li>
-            <a class="dropdown-item" href="profile.php">
-              <i class="bi bi-person-circle me-2"></i>My Profile
-            </a>
-          </li>
-          <li>
-            <a class="dropdown-item" href="change-password.php">
-              <i class="bi bi-shield-lock me-2"></i>Change Password
-            </a>
-          </li>
-          <li><hr class="dropdown-divider"></li>
-          <li>
-            <a class="dropdown-item" href="logout.php">
-              <i class="bi bi-box-arrow-right me-2"></i>Sign Out
-            </a>
-          </li>`
-        : `
-          <li>
-            <a class="dropdown-item text-primary fw-semibold" href="login.php">
-              <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
-            </a>
-          </li>`;
+    const accountAction = authenticated
+      ? `
+        <a class="dropdown-item" href="logout.php">
+          <i class="bi bi-box-arrow-right me-2"></i>
+          Sign Out
+        </a>`
+      : `
+        <a class="dropdown-item text-primary fw-semibold" href="login.php">
+          <i class="bi bi-box-arrow-in-right me-2"></i>
+          Sign In
+        </a>`;
 
     const nav = [
       ["products.php", "Shop All", "shop"],
       ["products.php?category=Keyboards", "Keyboards", "keyboards"],
-      ["products.php?category=Mouse", "Mouse", "mice"],
+      ["products.php?category=Mice", "Mice", "mice"],
       ["products.php?category=Headsets", "Headsets", "headsets"],
       ["products.php?category=Monitors", "Monitors", "monitors"],
       ["products.php?category=Components", "Components", "components"],
@@ -132,22 +115,6 @@
             </ul>
 
             <form
-              class="header-search header-search-mobile d-lg-none mb-3"
-              action="products.php"
-              method="get"
-              role="search">
-
-              <i class="bi bi-search"></i>
-
-              <input
-                class="form-control"
-                type="search"
-                name="q"
-                placeholder="Search products..."
-                aria-label="Search products">
-            </form>
-
-            <form
               class="header-search d-none d-lg-flex me-2"
               action="products.php"
               method="get"
@@ -174,9 +141,62 @@
     <li>
       <h6 class="dropdown-header">My Account</h6>
     </li>
-    ${accountLinks}
+
+    <li>
+      <a class="dropdown-item" href="profile.php">
+        <i class="bi bi-person-circle me-2"></i>My Profile
+      </a>
+    </li>
+
+    <li>
+      <a class="dropdown-item" href="change-password.php">
+        <i class="bi bi-shield-lock me-2"></i>Change Password
+      </a>
+    </li>
+
+    <li><hr class="dropdown-divider"></li>
+
+    <li>${accountAction}</li>
   </ul>
 </div>
+
+                <ul class="dropdown-menu dropdown-menu-end shadow-sm oc-dropdown">
+                  <li>
+                    <h6 class="dropdown-header">Welcome!</h6>
+                  </li>
+
+                  <li>
+                    <a class="dropdown-item" href="profile.php">
+                      <i class="bi bi-person me-2"></i>
+                      My Profile
+                    </a>
+                  </li>
+
+                  <li>
+                    <a class="dropdown-item" href="orders.php">
+                      <i class="bi bi-box-seam me-2"></i>
+                      My Orders
+                    </a>
+                  </li>
+
+                  <li>
+                    <a class="dropdown-item" href="wishlist.php">
+                      <i class="bi bi-heart me-2"></i>
+                      Wishlist
+                    </a>
+                  </li>
+
+                  <li>
+                    <a class="dropdown-item" href="profile.php">
+                      <i class="bi bi-gear me-2"></i>
+                      Account Settings
+                    </a>
+                  </li>
+
+                  <li><hr class="dropdown-divider"></li>
+                  <li>${accountAction}</li>
+                </ul>
+              </div>
 
               <a class="icon-link" href="wishlist.php" aria-label="Wishlist">
                 <i class="bi bi-heart fs-6"></i>
@@ -194,9 +214,6 @@
     `;
   }
 
-  // ==========================================
-  // CUSTOMER FOOTER
-  // ==========================================
 
   function storeFooter() {
     return `
@@ -254,7 +271,7 @@
           <div>
             <h4>Shop</h4>
             <a href="products.php?category=Keyboards">Keyboards</a>
-            <a href="products.php?category=Mouse">Mouse</a>
+            <a href="products.php?category=Mice">Mice</a>
             <a href="products.php?category=Headsets">Headsets</a>
             <a href="products.php?category=Monitors">Monitors</a>
             <a href="products.php?category=Components">Components</a>
@@ -307,9 +324,6 @@
     `;
   }
 
-  // ==========================================
-  // ADMIN MENU
-  // ==========================================
 
   const adminMenu = [
     ["dashboard", "Dashboard", "bi-grid", "dashboard.php", ""],
@@ -324,9 +338,6 @@
     ["settings", "Settings", "bi-gear", "settings.php", ""]
   ];
 
-  // ==========================================
-  // ADMIN SIDEBAR
-  // ==========================================
 
   function adminSidebar(active) {
     return `
@@ -374,9 +385,6 @@
     `;
   }
 
-  // ==========================================
-  // ADMIN TOPBAR
-  // ==========================================
 
   function adminTopbar() {
   const adminName = body.dataset.adminName || "Administrator";
@@ -421,12 +429,62 @@
         <i class="bi bi-house me-1"></i>View Store
       </a>
 
-      <button class="btn btn-light d-inline-flex align-items-center justify-content-center p-0 position-relative rounded-circle"
-        type="button" style="width:38px;height:38px" aria-label="Notifications">
-        <i class="bi bi-bell"></i>
-        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
-          style="font-size:.58rem">3</span>
+      <div class="oc-notification-wrap position-relative">
+
+  <button
+    class="btn btn-light d-inline-flex align-items-center justify-content-center p-0 position-relative rounded-circle"
+    type="button"
+    id="ocNotificationToggle"
+    aria-label="Notifications"
+    aria-expanded="false"
+    aria-controls="ocNotificationPanel"
+    style="width:38px;height:38px">
+
+    <i class="bi bi-bell"></i>
+
+    <span
+      class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+      id="ocNotificationCount"
+      style="font-size:.58rem;display:none">
+      0
+    </span>
+  </button>
+
+  <div
+    class="oc-notification-panel"
+    id="ocNotificationPanel"
+    hidden>
+
+    <div class="oc-notification-header">
+      <div>
+        <strong>Notifications</strong>
+        <small id="ocNotificationSubtitle">Your latest store updates</small>
+      </div>
+
+      <button
+        type="button"
+        id="ocNotificationRefresh"
+        class="btn btn-sm btn-outline-secondary"
+        aria-label="Refresh notifications">
+        <i class="bi bi-arrow-clockwise"></i>
       </button>
+    </div>
+
+    <div class="oc-notification-list" id="ocNotificationList">
+      <div class="oc-notification-empty">
+        <i class="bi bi-bell"></i>
+        <strong>Loading notifications...</strong>
+        <span>Please wait.</span>
+      </div>
+    </div>
+
+    <div class="oc-notification-footer">
+      <a href="orders.php">View Orders</a>
+      <a href="inventory.php">Manage Inventory</a>
+    </div>
+
+  </div>
+</div>
 
       <div class="dropdown">
 
@@ -479,9 +537,191 @@
     </div>`;
 }
 
-  // ==========================================
-  // RENDER LAYOUT
-  // ==========================================
+
+(function () {
+  if (window.ocNotificationsInitialized) return;
+  window.ocNotificationsInitialized = true;
+
+  const toggle = (panel, button) => {
+    const isOpen = !panel.hidden;
+    panel.hidden = isOpen;
+    button.setAttribute("aria-expanded", String(!isOpen));
+  };
+
+  const escapeHTML = (value) =>
+    String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+
+  async function loadNotifications() {
+    const panel = document.getElementById("ocNotificationPanel");
+    const countBadge = document.getElementById("ocNotificationCount");
+    const subtitle = document.getElementById("ocNotificationSubtitle");
+    const list = document.getElementById("ocNotificationList");
+
+    if (!panel || !countBadge || !subtitle || !list) return;
+
+    try {
+      const apiURL = new URL("notifications.php", window.location.href);
+
+      const response = await fetch(apiURL, {
+        method: "GET",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { "Accept": "application/json" }
+      });
+
+      if (response.status === 403) {
+        window.location.replace(
+          new URL("../../account_management/admin-login.php", window.location.href)
+        );
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error("Unable to retrieve notifications.");
+      }
+
+      const data = await response.json();
+
+      if (!data.success) {
+        throw new Error(data.message || "Notification request failed.");
+      }
+
+      const total = Number(data.count) || 0;
+      const summary = data.summary || {};
+      const notifications = Array.isArray(data.notifications)
+        ? data.notifications
+        : [];
+
+      countBadge.textContent = total > 99 ? "99+" : String(total);
+      countBadge.style.display = total > 0 ? "inline-block" : "none";
+
+      subtitle.textContent =
+        `${summary.pending_orders || 0} pending orders · ` +
+        `${summary.low_stock || 0} low stock · ` +
+        `${summary.out_of_stock || 0} out of stock`;
+
+      if (notifications.length === 0) {
+        list.innerHTML = `
+          <div class="oc-notification-empty">
+            <i class="bi bi-check-circle"></i>
+            <strong>You're all caught up!</strong>
+            <span>No active notifications.</span>
+          </div>`;
+        return;
+      }
+
+      list.innerHTML = notifications.map(item => {
+        let icon = "bi-bell";
+        let typeClass = "general";
+
+        if (item.type === "order") {
+          icon = "bi-receipt";
+          typeClass = "order";
+        } else if (item.type === "low_stock") {
+          icon = "bi-exclamation-triangle";
+          typeClass = "low-stock";
+        } else if (item.type === "out_of_stock") {
+          icon = "bi-x-circle";
+          typeClass = "out-stock";
+        }
+
+        const href = ["orders.php", "inventory.php"].includes(item.href)
+          ? item.href
+          : "dashboard.php";
+
+        return `
+          <a class="oc-notification-item ${typeClass}"
+             href="${href}">
+            <span class="oc-notification-icon">
+              <i class="bi ${icon}"></i>
+            </span>
+            <span class="oc-notification-content">
+              <strong>${escapeHTML(item.title)}</strong>
+              <span>${escapeHTML(item.message)}</span>
+            </span>
+            <i class="bi bi-chevron-right oc-notification-arrow"></i>
+          </a>`;
+      }).join("");
+
+    } catch (error) {
+      console.error("Notification error:", error);
+
+      list.innerHTML = `
+        <div class="oc-notification-empty">
+          <i class="bi bi-exclamation-circle"></i>
+          <strong>Unable to load notifications</strong>
+          <span>Please try refreshing.</span>
+        </div>`;
+
+      subtitle.textContent = "Connection error";
+    }
+  }
+
+  // Delegated events work even when the topbar is rendered dynamically.
+  document.addEventListener("click", function (event) {
+    const button = event.target.closest("#ocNotificationToggle");
+    const refresh = event.target.closest("#ocNotificationRefresh");
+    const panel = document.getElementById("ocNotificationPanel");
+    const toggleButton = document.getElementById("ocNotificationToggle");
+
+    if (button && panel) {
+      event.stopPropagation();
+      toggle(panel, button);
+
+      if (!panel.hidden) {
+        loadNotifications();
+      }
+      return;
+    }
+
+    if (refresh) {
+      event.preventDefault();
+      loadNotifications();
+      return;
+    }
+
+    if (
+      panel &&
+      toggleButton &&
+      !panel.hidden &&
+      !event.target.closest(".oc-notification-wrap")
+    ) {
+      panel.hidden = true;
+      toggleButton.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+
+    const panel = document.getElementById("ocNotificationPanel");
+    const button = document.getElementById("ocNotificationToggle");
+
+    if (panel && button) {
+      panel.hidden = true;
+      button.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  function initialize() {
+    loadNotifications();
+    window.setInterval(loadNotifications, 60000);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialize, { once: true });
+  } else {
+    initialize();
+  }
+})();
+
+
 
   const header = document.getElementById("site-header");
 
@@ -512,9 +752,6 @@
     topbar.innerHTML = adminTopbar();
   }
 
-  // ==========================================
-  // CUSTOMER PROFILE TAB NAVIGATION
-  // ==========================================
 
   if (body.dataset.page === "account") {
     function activateProfileTabFromHash() {
@@ -544,9 +781,6 @@
     );
   }
 
-  // ==========================================
-  // ADMIN MOBILE SIDEBAR
-  // ==========================================
 
   const adminSidebarElement = document.querySelector(".admin-sidebar");
   const sidebarToggle = document.querySelector("[data-sidebar-toggle]");
@@ -628,9 +862,6 @@
     }
   });
 
-  // ==========================================
-  // NAVBAR SCROLL EFFECT
-  // ==========================================
 
   const siteNavbar = document.querySelector(".site-navbar");
 
@@ -657,14 +888,10 @@
   }
 
 
-  // ==========================================
-  // ADMIN SCROLL AND ANIMATION EFFECTS
-  // ==========================================
 
   if (isAdmin) {
     const adminTopbar = document.querySelector(".admin-topbar");
 
-    // Scroll progress indicator
     const progress = document.createElement("div");
     progress.className = "oc-scroll-progress";
     document.body.appendChild(progress);
@@ -698,7 +925,6 @@
 
     updateAdminScroll();
 
-    // Reveal dashboard cards when they enter the screen
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;

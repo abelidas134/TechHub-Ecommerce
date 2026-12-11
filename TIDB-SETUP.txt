@@ -1,19 +1,41 @@
-TIDB CLOUD SETUP
-================
-1. Back up your existing project folder before replacing it with this ZIP.
+TIDB CLOUD / XAMPP SETUP
+========================
+1. Back up your current project folder and database before replacing anything.
 2. Extract this project under C:\xampp\htdocs\TechHub-Ecommerce.
-3. Copy database/config.local.php.example to database/config.local.php. Enter your TiDB Cloud host, username, NEW password, database and CA certificate path in the copied file.
-4. Download the CA certificate from your TiDB Cloud Connect screen and set its full path in config.local.php.
-5. Make sure PHP mysqli and pdo_mysql extensions are enabled in XAMPP.
-6. Import ecommerce_db.sql into the ecommerce_db database if you have not already done so.
-7. Run database/upgrade_overclock.sql once in TiDB Cloud to add order delivery fields and persistent store settings.
-8. Start Apache and open http://localhost/TechHub-Ecommerce/overclock(UI)/client/.
-9. Admin portal: http://localhost/TechHub-Ecommerce/overclock(UI)/admin/login.php. Sign in with an existing users record whose role is admin.
+3. Copy database/config.local.php.example to database/config.local.php.
+4. Enter your ROTATED TiDB Cloud host, port, database, username, NEW password and CA certificate path.
+5. Download the TiDB CA certificate and save it as database/isrgrootx1.pem, or update ca_file to its actual path.
+6. Enable PHP mysqli in XAMPP. The active Overclock UI uses MySQLi.
+7. Keep your existing live ecommerce_db database. Do not import ecommerce_db.sql over it; that file is for a fresh/demo database and contains DROP TABLE statements.
+8. If you want to preserve historical payment records, review and run database/backfill_legacy_payments.sql once. It only migrates orders previously marked Paid and delivered COD orders.
+10. The active store URL is http://localhost/TechHub-Ecommerce/overclock(UI)/client/.
+9. Admin URL: http://localhost/TechHub-Ecommerce/overclock(UI)/admin/login.php.
+10. Sign in using your existing administrator account.
 
-SECURITY
---------
-A previous project archive contained TiDB credentials. Rotate/revoke the old password in TiDB Cloud. Never commit database/config.local.php or share it publicly.
+PAYMENT DEMO
+------------
+- GCash and Credit/Debit Card show a simulated successful confirmation. No real payment is processed and no card/GCash credentials or OTP are collected.
+- Cash on Delivery remains Pending until an administrator marks the order Delivered; that action records it as Paid with a COD reference.
+- Payment status is separate from order fulfillment status.
 
-PAYMENT
--------
-Checkout supports recording Cash on Delivery, GCash, or Credit/Debit Card as the selected method. No payment gateway is connected, so this project does not charge cards or process GCash payments.
+DEPLOYMENT SECURITY
+-------------------
+- Rotate any TiDB password that was included in a previously shared archive.
+- Never upload database/config.local.php to a public repository.
+- Set TIDB_HOST, TIDB_PORT, TIDB_DATABASE, TIDB_USERNAME, TIDB_PASSWORD and TIDB_CA_FILE in the hosting environment, or create config.local.php outside version control.
+- Use HTTPS, disable PHP error display, and deny public access to database files and SQL dumps.
+- ecommerce_db.sql is a development seed dump, not a production migration.
+
+RENDER.COM DEPLOYMENT
+---------------------
+This project includes a Dockerfile for Render's Docker-based PHP web service.
+1. Push the contents of this TechHub-Ecommerce folder to a private GitHub repository. The Dockerfile must be at the repository root.
+2. In Render, create New > Web Service, connect the repository, and choose Docker. Use the Singapore region to keep the app near the TiDB Cloud ap-southeast-1 cluster.
+3. Add environment variables: PORT=10000, TIDB_HOST, TIDB_PORT=4000, TIDB_DATABASE=ecommerce_db, TIDB_USERNAME, TIDB_PASSWORD (rotated), and TIDB_CA_FILE=/etc/secrets/isrgrootx1.pem.
+4. In Render Environment > Secret Files, add a file named isrgrootx1.pem and paste the contents of the TiDB CA certificate. Docker services can read secret files at runtime under /etc/secrets/.
+5. Set Health Check Path to /health.php.
+6. Deploy. Check logs, then test the public URL, login, checkout, simulated payment, COD delivery, and admin Payments page.
+7. In TiDB Cloud IP Access List, allow the outbound IP ranges shown in the Render service's Connect > Outbound panel. Do not guess or copy an IP range from another Render region.
+8. Enable HTTPS through Render's managed TLS and add a custom domain only after the onrender.com URL passes testing.
+
+Render notes: Docker is the PHP deployment route. The service listens on Render's PORT (10000 by default). The default Render filesystem is ephemeral, so keep customer uploads outside the container or use persistent/object storage if you later add uploads.

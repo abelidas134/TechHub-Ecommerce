@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "(?i)(^\.env$|\.sql$|^composer\.(json|lock)$|^TIDB-SETUP\.txt$|^OVERCLOCK-INTEGRATION-README\.txt$)">
+    Require all denied
+</FilesMatch>

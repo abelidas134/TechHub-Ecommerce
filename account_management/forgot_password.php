@@ -1,9 +1,11 @@
-
 <?php
 include 'config.php';
-$message = "";
+$isAdmin = ($_GET['type'] ?? '') === 'admin';
+$loginUrl = $isAdmin ? 'admin-login.php' : 'login.php';
+$message = $_SESSION['forgot_password_message'] ?? '';
+unset($_SESSION['forgot_password_message']);
 
-if ($_POST) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email'] ?? '');
 
     $stmt = $pdo->prepare("SELECT * FROM users WHERE email=?");
@@ -20,6 +22,10 @@ if ($_POST) {
     } else {
         $message = "<div class='alert alert-danger'>Email not found.</div>";
     }
+
+    $_SESSION['forgot_password_message'] = $message;
+    header('Location: forgot_password.php' . ($isAdmin ? '?type=admin' : ''));
+    exit;
 }
 ?>
 
@@ -104,6 +110,23 @@ body.oc-auth::after {
     }
 }
 
+
+.forgot-password-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    width: min(440px, 100%);
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.forgot-brand-logo {
+    display: block;
+    width: 220px;
+    max-width: 80%;
+    height: auto;
+}
 
 .oc-auth .forgot-password-card {
     position: relative;
@@ -243,18 +266,28 @@ body.oc-auth::after {
 
 
 .forgot-password-card .back-login {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 160px;
     margin-top: 25px;
+    padding: 10px 18px;
 
-    color: #00d5ff;
+    border: 1px solid rgba(0, 213, 255, 0.55);
+    border-radius: 11px;
+    background: rgba(0, 213, 255, 0.08);
+    color: #e4faff;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
+    transition: all 0.25s ease;
 }
 
 .forgot-password-card .back-login:hover {
-    color: #8beaff;
-    text-decoration: underline;
+    transform: translateY(-1px);
+    border-color: transparent;
+    background: linear-gradient(100deg, #00d5ff, #5485ff);
+    color: #06111d;
 }
 
 
@@ -309,41 +342,50 @@ body.oc-auth::after {
 
 <body class="oc-auth">
 
-    <div class="forgot-password-card">
+    <div class="forgot-password-content">
 
-        <div class="text-center mb-4">
-            <h2>Forgot Password?</h2>
-            <p>Enter your registered email address to reset your password.</p>
-        </div>
+        <img
+            class="forgot-brand-logo"
+            src="../overclock(UI)/assets/brand_kit/overclock.solidtypeface-w.png"
+            alt="Overclock"
+        >
 
-        <?= $message ?>
+        <div class="forgot-password-card">
 
-        <form method="POST" data-loading-text="Sending Reset Link...">
-
-            <div class="form-group">
-                <label for="email">Email Address</label>
-
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Enter your email address"
-                    required
-                >
+            <div class="text-center mb-4">
+                <h2>Forgot Password?</h2>
+                <p>Enter your registered email address to reset your password.</p>
             </div>
 
-            <button type="submit">
-                Send Reset Link
-            </button>
+            <?= $message ?>
 
-        </form>
+            <form method="POST" data-loading-text="Sending Reset Link...">
 
-        <div class="text-center">
-            <a href="login.php" class="back-login">
-                ← Back to Login
-            </a>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+                </div>
+
+                <button type="submit">
+                    Send Reset Link
+                </button>
+
+            </form>
+
+            <div class="text-center">
+                <a href="<?= $loginUrl ?>" class="back-login">
+                    ← Back to Login
+                </a>
+            </div>
+
         </div>
-
     </div>
 
     <script src="forgot.js"></script>

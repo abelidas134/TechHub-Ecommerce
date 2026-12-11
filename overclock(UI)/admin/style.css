@@ -17,3 +17,51 @@ body.admin-body { background:#f3f6fb; color:var(--th-ink); }
 .card-oc,.product-card,.cart-card,.category-card{border:1px solid #e5eaf2;border-radius:16px;background:#fff;box-shadow:0 10px 28px rgba(20,35,65,.055)}
 .form-control,.form-select{border-radius:9px;padding:.65rem .8rem}
 .table>:not(caption)>*>*{vertical-align:middle}
+
+
+body.admin-body {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(0, 210, 255, 0.13), transparent 32%),
+    radial-gradient(circle at 85% 85%, rgba(119, 74, 255, 0.15), transparent 35%),
+    linear-gradient(135deg, #080d19, #10182a 55%, #090d18) !important;
+  background-color:#080d19 !important;
+  color:#F4F7FC !important;
+}
+.admin-topbar { background:rgba(15,26,42,.96) !important; border-color:#29384D !important; }
+.admin-topbar :where(a,button,span,strong) { color:#EAF0F8; }
+.admin-content :where(h1,h2,h3,h4,h5,h6,.card-title) { color:#F8FAFF !important; }
+.admin-content :where(p,label,small,.text-muted,.text-secondary) { color:#B8C5D6 !important; }
+.admin-content :where(.stat-card,.chart-card,.panel,.admin-card,.card) {
+  background:#121D2E !important; color:#EAF0F8 !important; border-color:#29384D !important;
+}
+.admin-content :where(table,th,td) { color:#E4EBF5 !important; border-color:#29384D !important; }
+.admin-content :where(input,select,textarea) {
+  background:#0E1929 !important; color:#F3F7FC !important; border-color:#34465E !important;
+}
+
+.oc-select-arrow {
+  width: 160px !important;
+max-width: 100%;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+
+    padding-right: 42px !important;
+    cursor: pointer;
+
+    background-repeat: no-repeat !important;
+    background-position: right 14px center !important;
+    background-size: 12px 8px !important;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234B5563' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+
+[data-theme="dark"] .oc-select-arrow {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23E2E8F0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+
+.oc-select-arrow:focus {
+    outline: none;
+    border-color: #60A5FA !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+}

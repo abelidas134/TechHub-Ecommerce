@@ -123,7 +123,7 @@ $discount  = (!empty($p['old_price']) && $p['old_price'] > $p['price'])
         </p>
 
         <?php if ((int)$p['stock'] > 0): ?>
-          <form action="../shopping_cart/shopping/cart_handler.php" method="POST" class="mt-3">
+          <form action="../shopping/cart_handler.php" method="POST" class="mt-3">
             <input type="hidden" name="action" value="add">
             <input type="hidden" name="product_id" value="<?= (int)$p['id'] ?>">
 

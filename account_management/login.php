@@ -1,8 +1,9 @@
 <?php
 require_once __DIR__ . '/config.php';
 
-$error = '';
-$identity = '';
+$error = $_SESSION['client_login_error'] ?? '';
+$identity = $_SESSION['client_login_identity'] ?? '';
+unset($_SESSION['client_login_error'], $_SESSION['client_login_identity']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $identity = trim($_POST['identity'] ?? '');
@@ -42,6 +43,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         error_log('Client login error: ' . $e->getMessage());
         $error = 'Unable to sign in right now. Please check the database connection.';
     }
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $error !== '') {
+    $_SESSION['client_login_error'] = $error;
+    $_SESSION['client_login_identity'] = $identity;
+    header('Location: login.php');
+    exit;
 }
 ?>
 
@@ -128,15 +136,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .login-brand {
             display: inline-flex;
             align-items: center;
+            gap: 12px;
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: .15em;
         }
 
-        .login-brand img {
+        .login-brand-icon {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            color: #ffffff;
+            background: linear-gradient(135deg, #0066FF, #4DA3FF);
+            box-shadow: 0 8px 25px rgba(0,102,255,.35);
+            font-size: 1.1rem;
+        }
+
+        .login-panel-logo {
             display: block;
-            width: 240px;
-            max-width: 100%;
+            width: 220px;
+            max-width: 80%;
             height: auto;
+            flex-shrink: 0;
         }
-
 
 
         .login-visual-content {
@@ -562,6 +587,17 @@ body.login-page::before {
     background: rgba(37, 99, 235, .25);
 }
 
+.login-brand {
+    color: #ffffff;
+}
+
+.login-brand-icon {
+    border: 1px solid rgba(147, 197, 253, .35);
+    box-shadow:
+        0 0 20px rgba(37, 99, 235, .30),
+        0 8px 25px rgba(0, 102, 255, .25);
+}
+
 .login-visual-content h1 {
     text-shadow: 0 5px 25px rgba(0, 0, 0, .20);
 }
@@ -586,6 +622,15 @@ body.login-page::before {
     background: transparent !important;
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
+}
+
+.login-form-content {
+    display: flex;
+    width: 100%;
+    max-width: 420px;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
 }
 
 .login-card {
@@ -692,6 +737,14 @@ body.login-page::before {
     background: rgba(59, 130, 246, .13);
 }
 
+.login-password-wrap input[type="password"]::-ms-reveal,
+.login-password-wrap input[type="password"]::-ms-clear,
+.login-password-wrap input[type="password"]::-webkit-credentials-auto-fill-button {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
 
 .forgot-password-link a {
     color: #60a5fa !important;
@@ -784,7 +837,8 @@ body.login-page::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    body.login-page::before {
+    body.login-page::before,
+    body.login-page::after {
         animation: none !important;
     }
 
@@ -799,7 +853,6 @@ body.login-page::before {
     }
 }
 
-
         
     </style>
 </head>
@@ -808,13 +861,9 @@ body.login-page::before {
 
 <div class="login-layout">
 
-    <!-- LEFT BRANDING PANEL -->
+    
 
     <section class="login-visual">
-
-        <div class="login-brand">
-            <img src="../overclock(UI)/assets/brand_kit/overclock.solidtypeface-w.png" alt="Overclock">
-        </div>
 
         <div class="login-visual-content">
 
@@ -861,11 +910,15 @@ body.login-page::before {
     </section>
 
 
-    <!-- RIGHT LOGIN PANEL -->
+    
 
     <section class="login-form-panel">
 
-        <div style="width:100%;max-width:420px;">
+        <div class="login-form-content">
+            <img class="login-panel-logo"
+                 src="../overclock(UI)/assets/brand_kit/overclock.solidtypeface-w.png"
+                 alt="Overclock">
+
             <div class="login-card">
 
                 <div class="mb-4">
@@ -965,7 +1018,7 @@ body.login-page::before {
                 <a href="admin-login.php">Go to Admin Portal</a>
             </div>
 
-        </div>
+            </div>
 
         </div>
 

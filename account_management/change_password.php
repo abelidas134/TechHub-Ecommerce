@@ -6,10 +6,11 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $id = $_SESSION['user_id'];
-$error = "";
-$message = "";
+$error = $_SESSION['change_password_error'] ?? "";
+$message = $_SESSION['change_password_message'] ?? "";
+unset($_SESSION['change_password_error'], $_SESSION['change_password_message']);
 
-if ($_POST) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $current = $_POST['current'];
     $new     = $_POST['new'];
     $confirm = $_POST['confirm'];
@@ -27,6 +28,16 @@ if ($_POST) {
         $update = $pdo->prepare("UPDATE users SET password=? WHERE id=?");
         $update->execute([$hash, $id]);
         $message = "<div class='alert alert-success'>Password changed successfully!</div>";
+    }
+
+    if ($error !== "" || $message !== "") {
+        if ($error !== "") {
+            $_SESSION['change_password_error'] = $error;
+        } else {
+            $_SESSION['change_password_message'] = $message;
+        }
+        header("Location: change_password.php");
+        exit;
     }
 }
 ?>

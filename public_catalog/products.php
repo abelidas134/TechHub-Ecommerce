@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 require_once __DIR__ . "/db.php";
@@ -79,7 +78,7 @@ $sortOptions += [
   'name'       => 'Name: A to Z',
 ];
 
-// count
+
 $cntSql  = "SELECT COUNT(*) FROM products p JOIN categories c ON c.id=p.category_id $whereSQL";
 $cntStmt = $conn->prepare($cntSql);
 if ($types) $cntStmt->bind_param($types, ...$params);
@@ -87,7 +86,7 @@ $cntStmt->execute();
 $total = (int)$cntStmt->get_result()->fetch_row()[0];
 $totalPages = max(1, (int)ceil($total / $perPage));
 
-// products
+
 $sql = "SELECT p.*, c.name AS category, 4.8 AS avg_rating
         FROM products p JOIN categories c ON c.id=p.category_id
         $whereSQL ORDER BY $orderSQL LIMIT $perPage OFFSET $offset";
@@ -141,7 +140,7 @@ $pageTitle = "Shop All Products — Overclock";
     <?php endif; ?>
     <div class="row g-4">
 
-      <!-- Filters -->
+      
       <aside class="col-lg-3">
         <form method="GET" action="products.php" class="card-oc">
           <div class="filter-group">
@@ -202,7 +201,7 @@ $pageTitle = "Shop All Products — Overclock";
         </form>
       </aside>
 
-      <!-- Results -->
+      
       <section class="col-lg-9">
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
           <div class="text-muted small">

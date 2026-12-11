@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
     const authPage = document.querySelector(".oc-auth");
@@ -7,7 +6,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     authPage.classList.add("auth-ready");
 
-    // Password show/hide
     const passwordFields = document.querySelectorAll('input[type="password"]');
 
     passwordFields.forEach(function (input) {
@@ -39,7 +37,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Input focus effects
     const inputs = document.querySelectorAll("input");
 
     inputs.forEach(function (input) {
@@ -54,7 +51,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Login form loading state
     const forms = document.querySelectorAll("form");
 
     forms.forEach(function (form) {
@@ -73,9 +69,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-  // ==========================================
-  // CLIENT DASHBOARD ANIMATIONS
-  // ==========================================
 
   if (!isAdmin && body.dataset.page === "dashboard") {
 
@@ -83,7 +76,6 @@ document.addEventListener("DOMContentLoaded", function () {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    // Scroll progress indicator
     const progress = document.createElement("div");
     progress.className = "client-scroll-progress";
     document.body.appendChild(progress);
@@ -111,7 +103,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     updateClientScroll();
 
-    // Reveal dashboard content on scroll
     const elements = document.querySelectorAll(
       ".card-oc, .stat-card, .profile-card, .cart-card, .product-card"
     );

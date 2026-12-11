@@ -1,16 +1,12 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Only run on customer login and admin login pages
     if (!document.body.classList.contains("oc-auth")) {
         return;
     }
 
     document.body.classList.add("auth-ready");
 
-    // ==========================================
-    // SHOW / HIDE PASSWORD
-    // ==========================================
 
     const passwordFields = document.querySelectorAll(
         'input[name="password"], input[type="password"]'
@@ -53,9 +49,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // ==========================================
-    // LOGIN BUTTON LOADING EFFECT
-    // ==========================================
 
     const loginForms = document.querySelectorAll("form");
 
@@ -91,9 +84,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // ==========================================
-    // INPUT FOCUS EFFECT
-    // ==========================================
 
     const inputs = document.querySelectorAll(
         ".oc-auth input, .oc-auth select"

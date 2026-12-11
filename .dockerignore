@@ -1,6 +1,8 @@
 .git
-.github
 .gitignore
 .env
-.env.*
-*.log
+**/config.local.php
+*.zip
+*.sql
+TIDB-SETUP.txt
+OVERCLOCK-INTEGRATION-README.txt

@@ -1,8 +1,9 @@
 <?php
 require_once __DIR__ . '/config.php';
 
-$error = '';
-$identity = '';
+$error = $_SESSION['admin_login_error'] ?? '';
+$identity = $_SESSION['admin_login_identity'] ?? '';
+unset($_SESSION['admin_login_error'], $_SESSION['admin_login_identity']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $identity = trim($_POST['identity'] ?? '');
@@ -37,6 +38,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         error_log('Admin login error: ' . $e->getMessage());
         $error = 'Unable to sign in right now. Please check the database connection.';
     }
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $error !== '') {
+    $_SESSION['admin_login_error'] = $error;
+    $_SESSION['admin_login_identity'] = $identity;
+    header('Location: admin-login.php');
+    exit;
 }
 ?>
 
@@ -76,14 +84,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             overflow-x: hidden;
         }
 
-    
 
         .admin-login-layout {
             display: grid;
             grid-template-columns: 1.05fr 0.95fr;
             min-height: 100vh;
         }
-
 
 
         .admin-visual {
@@ -167,7 +173,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             transform: rotate(-7deg) scale(1.06);
             box-shadow: 0 12px 32px rgba(0, 102, 255, 0.45);
         }
-
 
 
         .admin-eyebrow {
@@ -257,7 +262,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             font-size: .76rem;
         }
 
-   
 
         .admin-visual-footer {
             position: relative;
@@ -272,7 +276,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             font-size: .76rem;
         }
 
-   
 
         .admin-form-panel {
             display: flex;
@@ -295,7 +298,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 0 2px 8px rgba(15, 23, 42, .025);
             animation: adminCardEnter .75s cubic-bezier(.22, 1, .36, 1) both;
         }
-
 
 
         .admin-form-badge {
@@ -392,7 +394,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
 
-
         .admin-password-input {
             padding-right: 52px;
         }
@@ -440,7 +441,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             text-decoration: underline;
         }
 
-    
 
         .admin-submit {
             position: relative;
@@ -504,7 +504,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             transform: none;
         }
 
-   
 
         .admin-error {
             display: flex;
@@ -574,7 +573,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             color: #16A34A;
         }
 
-     
 
         @keyframes adminCardEnter {
             from {
@@ -612,7 +610,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
- 
 
         @media (max-width: 991.98px) {
             .admin-login-layout {
@@ -653,7 +650,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
-     
 
         @media (prefers-reduced-motion: reduce) {
             *,
@@ -696,7 +692,6 @@ body.admin-login-page {
     color: var(--oc-text);
     background: transparent !important;
 }
-
 
 
 body.admin-login-page::before {
@@ -746,7 +741,6 @@ body.admin-login-page::before {
         background-position: 40% 100%;
     }
 }
-
 
 
 .admin-login-layout {
@@ -818,7 +812,6 @@ body.admin-login-page::before {
 }
 
 
-
 .admin-brand {
     position: relative;
     z-index: 2;
@@ -854,6 +847,21 @@ body.admin-login-page::before {
     box-shadow: 0 12px 32px rgba(0, 102, 255, .45);
 }
 
+.admin-brand-logo {
+    display: block;
+    width: 220px;
+    max-width: 80%;
+    height: auto;
+}
+
+.admin-form-content {
+    display: flex;
+    width: 100%;
+    max-width: 425px;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
 
 
 .admin-visual-content {
@@ -1191,6 +1199,14 @@ body.admin-login-page::before {
     background: rgba(59, 130, 246, .14);
 }
 
+.admin-password-input::-ms-reveal,
+.admin-password-input::-ms-clear,
+.admin-password-input::-webkit-credentials-auto-fill-button {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
 
 .admin-forgot {
     display: flex;
@@ -1467,7 +1483,6 @@ body.admin-login-page::before {
     }
 }
 
-
     </style>
 </head>
 
@@ -1475,19 +1490,9 @@ body.admin-login-page::before {
 
     <main class="admin-login-layout">
 
-        <!-- LEFT PANEL -->
+        
 
         <section class="admin-visual">
-
-            <div class="admin-brand">
-                <span class="admin-brand-icon">
-                    <svg width="27" height="27" viewBox="0 0 34 34" aria-hidden="true">
-                        <path d="M17 2 30 9.5v15L17 32 4 24.5v-15z" fill="#fff"/>
-                        <path d="M10.5 11h4l2.5 7 2.5-7h4L18.8 23h-3.6z" fill="#0066FF"/>
-                    </svg>
-                </span>
-                OVERCLOCK
-            </div>
 
             <div class="admin-visual-content">
 
@@ -1552,18 +1557,14 @@ body.admin-login-page::before {
 
         </section>
 
-        <!-- RIGHT PANEL -->
+        
 
         <section class="admin-form-panel">
 
-            <div style="width:100%;max-width:425px;">
-                <img
-                    src="../overclock(UI)/assets/brand_kit/overclock.solidtypeface-w.png"
-                    alt="Overclock"
-                    width="190"
-                    height="44"
-                    style="display:block;max-width:70%;height:auto;margin:0 auto 1.5rem;"
-                >
+            <div class="admin-form-content">
+                <img class="admin-brand-logo"
+                     src="../overclock(UI)/assets/brand_kit/overclock.solidtypeface-w.png"
+                     alt="Overclock">
 
                 <div class="admin-login-card">
 
@@ -1574,17 +1575,17 @@ body.admin-login-page::before {
 
                     <h2>Welcome back.</h2>
 
-                    <p class="admin-form-description">
-                        Sign in to your administrator account
-                        to access your dashboard.
-                    </p>
+                <p class="admin-form-description">
+                    Sign in to your administrator account
+                    to access your dashboard.
+                </p>
 
-                    <?php if ($error): ?>
-                        <div class="admin-error" role="alert">
-                            <i class="bi bi-exclamation-circle-fill"></i>
-                            <span><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></span>
-                        </div>
-                    <?php endif; ?>
+                <?php if ($error): ?>
+                    <div class="admin-error" role="alert">
+                        <i class="bi bi-exclamation-circle-fill"></i>
+                        <span><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></span>
+                    </div>
+                <?php endif; ?>
 
                 <form method="post" action="admin-login.php">
 
@@ -1664,7 +1665,7 @@ body.admin-login-page::before {
                     Your administrator session is protected.
                 </div>
 
-            </div>
+                </div>
 
             </div>
 

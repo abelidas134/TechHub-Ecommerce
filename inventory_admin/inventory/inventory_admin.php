@@ -1,8 +1,9 @@
 <?php
 require_once "inventory_functions.php";
 
-$message = "";
-$error = "";
+$message = $_SESSION["inventory_message"] ?? "";
+$error = $_SESSION["inventory_error"] ?? "";
+unset($_SESSION["inventory_message"], $_SESSION["inventory_error"]);
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     try {
@@ -53,6 +54,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } catch (Throwable $exception) {
         $error = $exception->getMessage();
     }
+
+    $_SESSION["inventory_message"] = $message;
+    $_SESSION["inventory_error"] = $error;
+    $redirect = "inventory_admin.php";
+    if (isset($_GET["threshold"]) && is_numeric($_GET["threshold"])) {
+        $redirect .= "?threshold=" . rawurlencode((string) max(0, (int) $_GET["threshold"]));
+    }
+    header("Location: " . $redirect);
+    exit;
 }
 
 $products = getAllProducts();

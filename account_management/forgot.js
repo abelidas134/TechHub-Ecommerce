@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
     const authPage = document.querySelector(".oc-auth");
@@ -7,7 +6,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     authPage.classList.add("auth-ready");
 
-    // Password show/hide
     const passwordFields = document.querySelectorAll('input[type="password"]');
 
     passwordFields.forEach(function (input) {
@@ -39,7 +37,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Input focus effects
     const inputs = document.querySelectorAll("input");
 
     inputs.forEach(function (input) {
@@ -54,7 +51,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Form loading state
     const forms = document.querySelectorAll("form");
 
     forms.forEach(function (form) {

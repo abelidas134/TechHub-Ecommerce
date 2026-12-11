@@ -3,14 +3,14 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Expires: 0');
+
 $config = require __DIR__ . '/../database/config.php';
 
 try {
-    $useSsl = $config['ssl'] ?? true;
-    if ($useSsl && empty($config['ca_file'])) {
-        throw new RuntimeException('TiDB CA certificate is not configured.');
-    }
-    if ($useSsl && !is_file($config['ca_file'])) {
+    if (!is_file($config['ca_file'])) {
         throw new RuntimeException('TiDB CA certificate not found.');
     }
 
@@ -24,11 +24,9 @@ try {
     $options = [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::MYSQL_ATTR_SSL_CA => $config['ca_file'],
+        PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => true,
     ];
-    if ($useSsl) {
-        $options[PDO::MYSQL_ATTR_SSL_CA] = $config['ca_file'];
-        $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
-    }
 
     $pdo = new PDO($dsn, $config['username'], $config['password'], $options);
 } catch (Throwable $e) {

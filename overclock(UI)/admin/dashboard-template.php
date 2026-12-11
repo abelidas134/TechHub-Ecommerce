@@ -121,7 +121,7 @@
             </div>
             <h3 class="text-muted" style="font-size:.7rem;text-transform:uppercase;letter-spacing:.06em">Units in stock by category</h3>
             <div class="progress-row"><div class="d-flex justify-content-between small"><span>Keyboards</span><strong>46 units</strong></div><div class="bar-track"><div class="bar-fill" style="width:44%"></div></div></div>
-            <div class="progress-row"><div class="d-flex justify-content-between small"><span>Mouse</span><strong>86 units</strong></div><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div></div>
+            <div class="progress-row"><div class="d-flex justify-content-between small"><span>Mice</span><strong>86 units</strong></div><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div></div>
             <div class="progress-row"><div class="d-flex justify-content-between small"><span>Headsets</span><strong>105 units</strong></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
             <div class="progress-row"><div class="d-flex justify-content-between small"><span>Monitors</span><strong>44 units</strong></div><div class="bar-track"><div class="bar-fill" style="width:42%"></div></div></div>
             <div class="progress-row mb-0"><div class="d-flex justify-content-between small"><span>Memory</span><strong>87 units</strong></div><div class="bar-track"><div class="bar-fill" style="width:83%"></div></div></div>
@@ -136,7 +136,7 @@
             <div class="list-item"><div class="ph-img" style="width:44px"></div><div class="list-main"><strong>VX-K90 Wireless Keyboard</strong><span>Keyboards · P003</span></div><span class="badge-status b-red">Out of Stock</span><strong>0</strong></div>
             <div class="list-item"><div class="ph-img" style="width:44px"></div><div class="list-main"><strong>Echo H9 Studio Headset</strong><span>Headsets · P009</span></div><span class="badge-status b-red">Out of Stock</span><strong>0</strong></div>
             <div class="list-item"><div class="ph-img" style="width:44px"></div><div class="list-main"><strong>Vista 34" Ultrawide Monitor</strong><span>Monitors · P012</span></div><span class="badge-status b-amber">Low Stock</span><strong>2</strong></div>
-            <div class="list-item"><div class="ph-img" style="width:44px"></div><div class="list-main"><strong>Glide M1 Ergonomic Mouse</strong><span>Mouse · P006</span></div><span class="badge-status b-amber">Low Stock</span><strong>3</strong></div>
+            <div class="list-item"><div class="ph-img" style="width:44px"></div><div class="list-main"><strong>Glide M1 Ergonomic Mouse</strong><span>Mice · P006</span></div><span class="badge-status b-amber">Low Stock</span><strong>3</strong></div>
             <div class="list-item"><div class="ph-img" style="width:44px"></div><div class="list-main"><strong>VX-K60 Compact TKL Keyboard</strong><span>Keyboards · P002</span></div><span class="badge-status b-amber">Low Stock</span><strong>4</strong></div>
           </section>
         </div>
@@ -145,6 +145,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../assets/js/layout.js?v=<?=filemtime(__DIR__.'/../assets/js/layout.js')?>"></script>
+  <script src="../assets/js/layout.js"></script>
 </body>
 </html>

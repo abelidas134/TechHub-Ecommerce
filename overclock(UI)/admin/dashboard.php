@@ -100,9 +100,8 @@ if ($initials === '') $initials = 'AD';
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="../assets/css/theme.css" rel="stylesheet">
-  <link href="style.css" rel="stylesheet">
-  <link href="dashboard.css" rel="stylesheet">
-  <link href="style.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+<link href="dashboard.css" rel="stylesheet">
 </head>
 <body class="admin-body" data-admin-page="dashboard" data-admin-name="<?= esc($adminName) ?>">
   <aside id="admin-sidebar"></aside>
@@ -235,6 +234,6 @@ if ($initials === '') $initials = 'AD';
     </main>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../assets/js/layout.js?v=<?=filemtime(__DIR__.'/../assets/js/layout.js')?>"></script>
+  <script src="../assets/js/layout.js"></script>
 </body>
 </html>

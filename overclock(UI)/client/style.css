@@ -115,57 +115,29 @@ body[data-page="dashboard"] .client-reveal.client-visible {
     }
 }
 
-body[data-page] .page-banner > * {
-    margin-left: 3rem;
+
+
+body {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(0, 210, 255, 0.13), transparent 32%),
+    radial-gradient(circle at 85% 85%, rgba(119, 74, 255, 0.15), transparent 35%),
+    linear-gradient(135deg, #080d19, #10182a 55%, #090d18) !important;
+  background-color:#080d19 !important;
+  color:#F4F7FC !important;
 }
-
-body[data-page] .product-card {
-    color: #fff !important;
+#site-header { background:#0F1A2A !important; color:#F4F7FC !important; }
+#site-header :where(a,button,.nav-link,span) { color:#DCE5F1; }
+main :where(h1,h2,h3,h4,h5,h6) { color:#F8FAFF !important; }
+main :where(p,small,label,.text-muted,.text-secondary) { color:#B8C5D6 !important; }
+main :where(.product-card,.category-card,.cart-card,.profile-card,.card) {
+  background:#121D2E !important; color:#EAF0F8 !important; border-color:#29384D !important;
 }
-
-body[data-page] .product-card .text-muted,
-body[data-page] .product-card .text-dark {
-    color: #fff !important;
+main .product-card :where(.text-dark,.text-body,.text-muted,.text-secondary,a:not(.btn),p,small,strong,del) {
+  color:#F8FAFC !important;
 }
-
-body[data-page] main .category-card.text-dark {
-    color: #fff !important;
+main .product-card :where(a:not(.btn):hover) {
+  color:#B8D7FF !important;
 }
-
-body[data-page="shop"] .product-details > p {
-    color: #fff;
+main :where(input,select,textarea) {
+  background:#0E1929 !important; color:#F3F7FC !important; border-color:#34465E !important;
 }
-
-@media(max-width:575.98px) {
-    body[data-page] .page-banner > * {
-        margin-left: 1rem;
-    }
-
-    body[data-page] .product-card img {
-        height: 140px !important;
-    }
-
-    body[data-page] .product-card .p-3 {
-        padding: .75rem !important;
-    }
-
-    body[data-page] .product-card h3 {
-        font-size: .82rem;
-        overflow-wrap: anywhere;
-    }
-
-    body[data-page] .product-card button {
-        font-size: .75rem;
-        padding-inline: .35rem;
-    }
-
-    body[data-page] .cart-card {
-        flex-wrap: wrap;
-    }
-
-    body[data-page] .cart-card > img {
-        width: 72px !important;
-        height: 72px !important;
-    }
-}
-

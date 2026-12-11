@@ -10,9 +10,10 @@ $stmt = $pdo->prepare("SELECT * FROM users WHERE id=?");
 $stmt->execute([$id]);
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-$message = "";
+$message = $_SESSION['profile_message'] ?? "";
+unset($_SESSION['profile_message']);
 
-if ($_POST) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $fullname = $_POST['fullname'];
     $email    = $_POST['email'];
 
@@ -20,9 +21,9 @@ if ($_POST) {
     $update->execute([$fullname, $email, $id]);
 
     $_SESSION['fullname'] = $fullname;
-    $message = "<div class='alert alert-success'>Profile updated successfully!</div>";
-    $user['fullname'] = $fullname;
-    $user['email']    = $email;
+    $_SESSION['profile_message'] = "<div class='alert alert-success'>Profile updated successfully!</div>";
+    header("Location: profile.php");
+    exit;
 }
 ?>
 <!DOCTYPE html>

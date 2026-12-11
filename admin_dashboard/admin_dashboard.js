@@ -1,15 +1,12 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
     const body = document.body;
     const header = document.querySelector("body.bg-light > header");
 
-   
     const progress = document.createElement("div");
     progress.className = "th-scroll-progress";
     document.body.appendChild(progress);
 
-   
     function updateScroll() {
         const scrollTop = window.scrollY;
         const scrollHeight =
@@ -32,7 +29,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     updateScroll();
 
-    // Scroll reveal animations
     const revealElements = document.querySelectorAll(
         ".card-oc, .stat-card, .stat, .panel"
     );
