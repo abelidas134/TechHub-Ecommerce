@@ -1,0 +1,19 @@
+TIDB CLOUD SETUP
+================
+1. Back up your existing project folder before replacing it with this ZIP.
+2. Extract this project under C:\xampp\htdocs\TechHub-Ecommerce.
+3. Copy database/config.local.php.example to database/config.local.php. Enter your TiDB Cloud host, username, NEW password, database and CA certificate path in the copied file.
+4. Download the CA certificate from your TiDB Cloud Connect screen and set its full path in config.local.php.
+5. Make sure PHP mysqli and pdo_mysql extensions are enabled in XAMPP.
+6. Import ecommerce_db.sql into the ecommerce_db database if you have not already done so.
+7. Run database/upgrade_overclock.sql once in TiDB Cloud to add order delivery fields and persistent store settings.
+8. Start Apache and open http://localhost/TechHub-Ecommerce/overclock(UI)/client/.
+9. Admin portal: http://localhost/TechHub-Ecommerce/overclock(UI)/admin/login.php. Sign in with an existing users record whose role is admin.
+
+SECURITY
+--------
+A previous project archive contained TiDB credentials. Rotate/revoke the old password in TiDB Cloud. Never commit database/config.local.php or share it publicly.
+
+PAYMENT
+-------
+Checkout supports recording Cash on Delivery, GCash, or Credit/Debit Card as the selected method. No payment gateway is connected, so this project does not charge cards or process GCash payments.

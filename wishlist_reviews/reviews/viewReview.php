@@ -2,7 +2,7 @@
 session_start();
 header('Content-Type: application/json');
 
-$conn = mysqli_connect("localhost", "root", "root", "ecommerce_db");
+require_once __DIR__ . '/../../database/connection.php';
 if (!$conn) {
     echo json_encode(['error' => 'Database connection failed']);
     exit;

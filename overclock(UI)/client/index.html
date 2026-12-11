@@ -22,8 +22,8 @@
             <h1 class="mt-2">Built for the <span>Win.</span></h1>
             <p class="lead mt-3">High-performance keyboards, mice, headsets and PC components designed for gamers, streamers and creators.</p>
             <div class="d-flex gap-2 flex-wrap mt-4">
-              <a href="products.php" class="btn btn-primary btn-lg">Shop Now</a>
-              <a href="products.php?on_sale=1" class="btn btn-outline-light btn-lg">View Deals</a>
+              <a href="products.html" class="btn btn-primary btn-lg">Shop Now</a>
+              <a href="products.html?on_sale=1" class="btn btn-outline-light btn-lg">View Deals</a>
             </div>
             <div class="hero-stats">
               <div><strong>24+</strong><span>Products</span></div>
@@ -44,12 +44,12 @@
             <h2 class="section-title">Shop by Category</h2>
             <p class="section-sub">Find the right gear for your setup.</p>
           </div>
-          <a href="products.php" class="btn btn-outline-secondary btn-sm">View All</a>
+          <a href="products.html" class="btn btn-outline-secondary btn-sm">View All</a>
         </div>
         <div class="row g-3">
           <?php foreach ($categories as $c): ?>
             <div class="col-6 col-md-4 col-lg-3">
-              <a class="category-tile" href="products.php?category=<?= urlencode($c['name']) ?>">
+              <a class="category-tile" href="products.html?category=<?= urlencode($c['name']) ?>">
                 <div class="ph-img ph-4x3"></div>
                 <span><?= htmlspecialchars($c['name']) ?></span>
               </a>
@@ -67,7 +67,7 @@
             <span class="eyebrow">Hand-picked</span>
             <h2 class="section-title mt-1">Featured Products</h2>
           </div>
-          <a href="products.php" class="btn btn-outline-secondary btn-sm">See More</a>
+          <a href="products.html" class="btn btn-outline-secondary btn-sm">See More</a>
         </div>
         <div class="row g-3">
           <?php foreach ($featured as $p): ?>
@@ -89,7 +89,7 @@
                 <span class="eyebrow" style="color:#D9E9FF">Limited Time</span>
                 <h3>Holiday Gear Sale</h3>
                 <p>Up to 25% off selected keyboards, mice, headsets and monitors.</p>
-                <a href="products.php?on_sale=1" class="btn btn-light btn-sm">Shop the Sale</a>
+                <a href="products.html?on_sale=1" class="btn btn-light btn-sm">Shop the Sale</a>
               </div>
               <div class="ph-img ph-4x3"></div>
             </div>
@@ -100,7 +100,7 @@
                 <span class="eyebrow">Creators</span>
                 <h3>Build Your Stream Setup</h3>
                 <p>Microphones, boom arms and headsets made for creators.</p>
-                <a href="products.php?category=Streaming" class="btn btn-light btn-sm">Explore Streaming</a>
+                <a href="products.html?category=Streaming" class="btn btn-light btn-sm">Explore Streaming</a>
               </div>
               <div class="ph-img ph-4x3"></div>
             </div>
@@ -117,7 +117,7 @@
             <span class="eyebrow">Top Picks</span>
             <h2 class="section-title mt-1">Best Sellers</h2>
           </div>
-          <a href="products.php?sort=best" class="btn btn-outline-secondary btn-sm">See More</a>
+          <a href="products.html?sort=best" class="btn btn-outline-secondary btn-sm">See More</a>
         </div>
         <div class="row g-3">
           <?php foreach ($bestSellers as $p): ?>
@@ -137,7 +137,7 @@
             <span class="eyebrow">Just Landed</span>
             <h2 class="section-title mt-1">New Arrivals</h2>
           </div>
-          <a href="products.php?sort=newest" class="btn btn-outline-secondary btn-sm">See More</a>
+          <a href="products.html?sort=newest" class="btn btn-outline-secondary btn-sm">See More</a>
         </div>
         <div class="row g-3">
           <?php foreach ($newArrivals as $p): ?>

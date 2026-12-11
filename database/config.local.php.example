@@ -1,0 +1,11 @@
+<?php
+// Copy this file to config.local.php and insert your TiDB Cloud connection values.
+// Never commit config.local.php or share it publicly.
+return [
+  'host' => 'YOUR_TIDB_HOST',
+  'port' => 4000,
+  'database' => 'ecommerce_db',
+  'username' => 'YOUR_TIDB_USERNAME',
+  'password' => 'YOUR_NEW_TIDB_PASSWORD',
+  'ca_file' => 'C:/xampp/mysql/bin/isrgrootx1.pem',
+];

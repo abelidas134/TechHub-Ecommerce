@@ -212,6 +212,10 @@ $categories = $conn->query("SELECT id,name FROM categories ORDER BY id LIMIT 8")
   <footer id="site-footer"></footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../overclock(UI)/assets/js/layout.js"></script>
+
+<!-- Wishlist functionality -->
+<script src="../wishlist_reviews/assets/js/hearts.js"></script>
+
+<script src="../overclock(UI)/assets/js/layout.js"></script>
 </body>
 </html>

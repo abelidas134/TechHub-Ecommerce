@@ -65,7 +65,7 @@ CREATE TABLE `categories` (
 
 LOCK TABLES `categories` WRITE;
 /*!40000 ALTER TABLE `categories` DISABLE KEYS */;
-INSERT INTO `categories` VALUES (1,'Keyboards','Mechanical, wireless and low-profile keyboards.'),(2,'Mice','Ultralight, wireless and ergonomic gaming mice.'),(3,'Headsets','Wired and wireless headsets with clear mics.'),(4,'Monitors','High refresh rate and ultrawide displays.'),(5,'PC Cases','Mid-tower, compact and full-tower cases.'),(6,'Cooling','AIO liquid coolers, air coolers and fans.'),(7,'Memory','DDR4 and DDR5 desktop memory kits.'),(8,'Streaming','Microphones and gear for creators.');
+INSERT INTO `categories` VALUES (1,'Keyboards','Mechanical, wireless and low-profile keyboards.'),(2,'Mouse','Ultralight, wireless and ergonomic gaming mice.'),(3,'Headsets','Wired and wireless headsets with clear mics.'),(4,'Monitors','High refresh rate and ultrawide displays.'),(5,'PC Cases','Mid-tower, compact and full-tower cases.'),(6,'Cooling','AIO liquid coolers, air coolers and fans.'),(7,'Memory','DDR4 and DDR5 desktop memory kits.'),(8,'Streaming','Microphones and gear for creators.');
 /*!40000 ALTER TABLE `categories` ENABLE KEYS */;
 UNLOCK TABLES;
 

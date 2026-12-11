@@ -1,9 +1,3 @@
-/* =========================================================
-   layout.js — shared UI markup only.
-   No data, no auth, no cart logic. Just injects the header,
-   footer, admin sidebar and admin top bar so the pages stay
-   short. Purely presentational.
-   ========================================================= */
 (function () {
   const body = document.body;
   const isAdmin = body.classList.contains("admin-body");
@@ -14,7 +8,6 @@
       <path d="M10.5 11h4l2.5 7 2.5-7h4L18.8 23h-3.6z" fill="#fff"/>
     </svg><span class="logo-text">OVERCLOCK</span>`;
 
-  /* ---------------- Store header ---------------- */
   function storeHeader(page) {
     const nav = [
       ["products.html", "Shop All", "shop"],
@@ -67,7 +60,6 @@
     </nav>`;
   }
 
-  /* ---------------- Store footer ---------------- */
   function storeFooter() {
     return `
     <div class="container">
@@ -108,7 +100,6 @@
     </div>`;
   }
 
-  /* ---------------- Admin sidebar ---------------- */
   const adminMenu = [
     ["dashboard", "Dashboard", "bi-grid", "dashboard.html", ""],
     ["accounts", "Account Management", "bi-people", "accounts.html", ""],
@@ -141,7 +132,6 @@
     </div>`;
   }
 
-  /* ---------------- Admin top bar ---------------- */
   function adminTopbar() {
     return `
     <button class="btn btn-sm btn-outline-secondary d-lg-none" type="button" data-sidebar-toggle aria-label="Menu"><i class="bi bi-list"></i></button>
@@ -173,7 +163,6 @@
     </div>`;
   }
 
-  /* ---------------- Inject ---------------- */
   const header = document.getElementById("site-header");
   if (header) header.innerHTML = storeHeader(body.dataset.page || "home");
 

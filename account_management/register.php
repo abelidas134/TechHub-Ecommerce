@@ -84,5 +84,6 @@ if ($_POST) {
       </div>
     </div>
   </div>
+  <script src="account.js"></script>
 </body>
 </html>

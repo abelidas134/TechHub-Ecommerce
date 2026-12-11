@@ -1,23 +1,38 @@
 <?php
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
 
-$host = "gateway01.ap-northeast-1.prod.aws.tidbcloud.com"; 
-$port = "4000";
-$dbname = "ecommerce_db";
-$user = "3bas1anMYig1SVf.root"; 
-$pass = "8J6nkMf5Cu1Py43H"; 
+$config = require __DIR__ . '/../database/config.php';
 
 try {
-    $dsn = "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4;sslmode=VERIFY_IDENTITY";
-    
+    $useSsl = $config['ssl'] ?? true;
+    if ($useSsl && empty($config['ca_file'])) {
+        throw new RuntimeException('TiDB CA certificate is not configured.');
+    }
+    if ($useSsl && !is_file($config['ca_file'])) {
+        throw new RuntimeException('TiDB CA certificate not found.');
+    }
+
+    $dsn = sprintf(
+        'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
+        $config['host'],
+        (int)$config['port'],
+        $config['database']
+    );
+
     $options = [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::MYSQL_ATTR_SSL_CA => true, 
-        PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => false,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     ];
-    
-    $pdo = new PDO($dsn, $user, $pass, $options);
-} catch (PDOException $e) {
-    die("Database connection failed: " . $e->getMessage());
+    if ($useSsl) {
+        $options[PDO::MYSQL_ATTR_SSL_CA] = $config['ca_file'];
+        $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+    }
+
+    $pdo = new PDO($dsn, $config['username'], $config['password'], $options);
+} catch (Throwable $e) {
+    error_log('TiDB PDO connection error: ' . $e->getMessage());
+    http_response_code(500);
+    exit('Database connection failed. Check database/config.php and the CA certificate.');
 }
-?>

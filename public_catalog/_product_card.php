@@ -6,7 +6,6 @@ $discount = (!empty($p['old_price']) && $p['old_price'] > $p['price'])
           ? '-' . round(100 - ($p['price'] / $p['old_price'] * 100)) . '%'
           : null;
 
-/* Normalise image: handle both absolute URLs and project-relative paths */
 $__img = $p['image'] ?? '';
 if ($__img !== '' && !preg_match('#^https?://#i', $__img)) {
     $__img = '../' . ltrim($__img, '/');

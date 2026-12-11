@@ -5,7 +5,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
     exit;
 }
 
-$conn = mysqli_connect("localhost", "root", "root", "ecommerce_db");
+require_once __DIR__ . "/../database/connection.php";
 $users = $conn->query("SELECT * FROM users ORDER BY id DESC");
 ?>
 <!DOCTYPE html>

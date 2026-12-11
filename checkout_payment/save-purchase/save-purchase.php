@@ -2,8 +2,7 @@
 header('Content-Type: application/json; charset=utf-8');
 session_start();
 
-$host = "localhost"; $user = "root"; $pass = "root"; $db = "ecommerce_db";
-$conn = new mysqli($host, $user, $pass, $db);
+require_once __DIR__ . "/../../database/connection.php";
 
 function respond($status, $payload) {
     http_response_code($status);

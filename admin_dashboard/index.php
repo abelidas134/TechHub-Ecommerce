@@ -5,7 +5,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
     exit;
 }
 
-$conn = mysqli_connect("localhost", "root", "root", "ecommerce_db");
+require_once __DIR__ . "/../database/connection.php";
 
 $total_users = $conn->query("SELECT COUNT(*) FROM users")->fetch_row()[0];
 $total_products = $conn->query("SELECT COUNT(*) FROM products")->fetch_row()[0];
@@ -87,5 +87,6 @@ $recent_orders = $conn->query("SELECT o.*, u.fullname FROM orders o LEFT JOIN us
             </table>
         </div>
     </div>
+    <script src="admin_dashboard.js"></script>
 </body>
 </html>

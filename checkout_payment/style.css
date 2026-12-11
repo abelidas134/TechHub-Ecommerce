@@ -1,0 +1,19 @@
+:root { --th-ink:#172033; --th-muted:#68758a; --th-line:#e5eaf2; --th-blue:#2563eb; }
+*,*::before,*::after { box-sizing:border-box; }
+body { margin:0; color:var(--th-ink); background:#f4f7fb; font-family:Inter,Segoe UI,Arial,sans-serif; }
+a { transition:color .18s ease; }
+button, input, select { font:inherit; }
+button { cursor:pointer; }
+:focus-visible { outline:3px solid rgba(37,99,235,.3); outline-offset:2px; }
+header { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--th-line); box-shadow:0 5px 22px rgba(20,35,65,.04); }
+main { width:min(1180px, calc(100% - 40px)); margin:34px auto 64px; }
+h1,h2,h3 { letter-spacing:-.035em; }
+.panel, aside, .checkout-column, #checkout aside, #confirmation, #orders { background:#fff; border:1px solid var(--th-line); border-radius:16px; box-shadow:0 12px 32px rgba(20,35,65,.06); }
+input:not([type=radio]):not([type=checkbox]), select { border:1px solid #dce3ee; border-radius:9px; padding:11px 12px; }
+input:focus,select:focus { border-color:var(--th-blue); box-shadow:0 0 0 4px rgba(37,99,235,.1); outline:0; }
+button, .export-button, .place-order-button { border-radius:10px; transition:transform .16s ease, box-shadow .16s ease; }
+button:hover, .export-button:hover, .place-order-button:hover { transform:translateY(-1px); }
+table { border-collapse:collapse; }
+th { color:#627089; background:#f6f8fc; }
+td,th { border-color:var(--th-line); }
+@media(max-width:700px) { main { width:calc(100% - 24px); margin:22px auto 40px; } header { padding-inline:16px !important; } .title-row { flex-wrap:wrap; gap:14px; } }
